@@ -32,11 +32,17 @@
       <div class="flex items-center gap-2 flex-1 max-w-md">
         <select id="countrySelect" onchange="selectCountryByCode(this.value)" class="w-full bg-slate-800 text-white border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500"></select>
       </div>
-
-      <div class="flex items-center gap-2">
+           <div class="flex items-center gap-2">
+        <button id="installAppBtn" onclick="installPWA()" class="hidden bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 rounded-lg text-xs font-semibold">
+          📲 Install App
+        </button>
         <button onclick="openModal('cartModal')" class="bg-amber-600 hover:bg-amber-500 px-3 py-1.5 rounded-lg text-xs font-semibold">
           🛒 Cart (<span id="cartCount">0</span>)
         </button>
+        <button id="authBtn" onclick="openModal('authModal')" class="bg-blue-600 hover:bg-blue-500 px-3 py-1.5 rounded-lg text-xs font-semibold">
+          🔐 Login / OTP Signup
+        </button>
+      </div>
         <button id="authBtn" onclick="openModal('authModal')" class="bg-blue-600 hover:bg-blue-500 px-3 py-1.5 rounded-lg text-xs font-semibold">
           🔐 Login / OTP Signup
         </button>
@@ -878,7 +884,23 @@
       document.getElementById("legalModalBody").textContent = `${title} — GlobeVerse 195 complies with international GDPR, PCI-DSS payment security, Google AdSense publisher policies, and local aviation/telecom regulations across all 195 UN countries.`;
       openModal("legalModal");
     }
+    let deferredInstallPrompt = null;
 
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.getElementById("installAppBtn").classList.remove("hidden");
+});
+
+async function installPWA() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  const { outcome } = await deferredInstallPrompt.userChoice;
+  if (outcome === "accepted") {
+    document.getElementById("installAppBtn").classList.add("hidden");
+  }
+  deferredInstallPrompt = null;
+}
     window.onload = () => {
       initCountries();
       filterShop("ALL");
