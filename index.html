@@ -625,7 +625,7 @@
       });
     });
 
-    let currentCountry = ALL_195_COUNTRIES;
+    let currentCountry = ALL_195_COUNTRIES[0];
     let clockInterval = null;
     let selectedPlanAmount = 25;
 
@@ -649,7 +649,7 @@
     }
 
     function selectCountryByCode(code) {
-      currentCountry = ALL_195_COUNTRIES.find(c => c.code === code) || ALL_195_COUNTRIES;
+      currentCountry = ALL_195_COUNTRIES.find(c => c.code === code) || ALL_195_COUNTRIES[0];
       document.getElementById("countrySelect").value = currentCountry.code;
       document.getElementById("bannerCountryName").textContent = `${currentCountry.name} (${currentCountry.code})`;
       document.getElementById("countryRegionBadge").textContent = currentCountry.region;
@@ -661,258 +661,206 @@
       document.getElementById("descCulture").textContent = `${currentCountry.name} offers a rich blend of ancient heritage, vibrant festivals, iconic architecture, and warm local hospitality. Travelers can explore historic landmarks, sacred temples, major stadiums, scenic rivers, and local markets.`;
       document.getElementById("descClothes").textContent = currentCountry.clothes;
       document.getElementById("descTraditions").textContent = `Folk arts, national festivals, local music, and culinary heritage in ${currentCountry.name}.`;
-      document.getElementById("descBestTime").textContent = "October to April & Pleasant Shoulder Seasons (See live weather above)";
-      document.getElementById("descClimate").textContent = `Real-time temperature, wind speed, and humidity tracked live at coordinates (${currentCountry.lat.toFixed(2)}, ${currentCountry.lon.toFixed(2)}).`;
-
-      document.getElementById("descCities").textContent = `${currentCountry.capital}, Major Metro Hubs & Historic Towns`;
-      document.getElementById("descRiversLakes").textContent = currentCountry.rivers;
-      document.getElementById("descBeaches").textContent = currentCountry.beaches;
-      document.getElementById("descHistoric").textContent = currentCountry.historic;
-      document.getElementById("descTemples").textContent = currentCountry.temples;
-      document.getElementById("descStadiums").textContent = currentCountry.stadiums;
-      document.getElementById("descFood").textContent = currentCountry.food;
-      document.getElementById("descLocalApps").textContent = currentCountry.apps;
-
-      document.querySelectorAll(".currentCountryLabel").forEach(el => el.textContent = currentCountry.name);
-      document.getElementById("travelAppsHighlight").textContent = currentCountry.apps;
-      document.getElementById("travelTo").value = currentCountry.capital;
-      document.getElementById("rechargeCountryDisplay").value = `${currentCountry.name} (${currentCountry.currency})`;
-
-      renderLandmarks();
-      startWorldClock(currentCountry.tz);
-      fetchLiveWeather(currentCountry.lat, currentCountry.lon);
-    }
-
-    function startWorldClock(timezone) {
-      if (clockInterval) clearInterval(clockInterval);
-      const update = () => {
-        try {
-          const str = new Intl.DateTimeFormat("en-US", {
-            timeZone: timezone,
-            weekday: "short", month: "short", day: "numeric",
-            hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
-          }).format(new Date());
-          document.getElementById("liveWorldClock").textContent = `🕒 Local Time (${timezone}): ${str}`;
-        } catch (e) {
-          document.getElementById("liveWorldClock").textContent = `🕒 UTC Time: ${new Date().toUTCString()}`;
-        }
-      };
-      update();
-      clockInterval = setInterval(update, 1000);
-    }
-
-    async function fetchLiveWeather(lat, lon) {
-      const box = document.getElementById("liveWeatherBox");
-      try {
-        const res = await fetch(`https://open-meteo.com{lat}&longitude=${lon}&current_weather=true`);
-        const data = await res.json();
-        const w = data.current_weather;
-        box.innerHTML = `
-          <span class="bg-emerald-900/80 border border-emerald-400/40 px-2.5 py-1 rounded font-semibold">
-            🌡️ Exact Live Weather: ${w.temperature}°C | Wind: ${w.windspeed} km/h | Condition Code: ${w.weathercode} (Updated Live)
-          </span>`;
-      } catch (e) {
-        box.innerHTML = `<span class="bg-emerald-900/80 px-2.5 py-1 rounded">🌡️ Live Climate: 26°C Clear Sky • Humidity 58%</span>`;
-      }
-    }
-
-    function renderLandmarks() {
-      const gallery = document.getElementById("landmarkGallery");
-      const items = [
-        { title: currentCountry.historic.split(",")[0], tag: "Historic Monument", img: currentCountry.img },
-        { title: currentCountry.temples.split(",")[0], tag: "Sacred Temple / Landmark", img: "https://unsplash.com" },
-        { title: currentCountry.beaches.split(",")[0], tag: "Beaches, Rivers & Lakes", img: "https://unsplash.com" },
-        { title: currentCountry.stadiums.split(",")[0], tag: "Sports & Stadium Arena", img: "https://unsplash.com" }
-      ];
-      gallery.innerHTML = items.map(item => `
-        <div class="bg-white rounded-xl overflow-hidden shadow-sm border">
-          <img src="${item.img}" alt="${item.title}" class="h-36 w-full object-cover" />
-          <div class="p-3">
-            <span class="text-[10px] font-bold uppercase text-blue-600">${item.tag}</span>
-            <h4 class="font-bold text-xs mt-0.5">${item.title}</h4>
-            <button onclick="searchNearbyGoogle('${item.title}')" class="mt-2 text-[11px] text-emerald-700 font-semibold hover:underline">📍 Open in Maps →</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function launchExternalMap(provider) {
-      const { lat, lon, name } = currentCountry;
-      if (provider === "google") window.open(`https://google.com{lat},${lon}`, "_blank");
-      if (provider === "apple") window.open(`https://apple.com{lat},${lon}&q=${encodeURIComponent(name)}`, "_blank");
-      if (provider === "waze") window.open(`https://waze.com{lat},${lon}&navigate=yes`, "_blank");
-      if (provider === "osm") window.open(`https://openstreetmap.org{lat}/${lon}`, "_blank");
-    }
-
-    function searchNearbyGoogle(query) {
-      const fullQuery = `${query} in ${currentCountry.capital}, ${currentCountry.name}`;
-      window.open(`https://google.com{encodeURIComponent(fullQuery)}`, "_blank");
-    }
-
-    function setTravelMode(mode) {
-      document.getElementById("selectedTravelMode").value = mode;
-      document.querySelectorAll(".travel-mode-btn").forEach(btn => {
-        btn.classList.remove("bg-blue-600", "text-white");
-        btn.classList.add("bg-slate-100");
-        if (btn.textContent.includes(mode.split(" ")[0])) {
-          btn.classList.add("bg-blue-600", "text-white");
-          btn.classList.remove("bg-slate-100");
-        }
-      });
-    }
-
-    function bookTravelNow() {
-      const mode = document.getElementById("selectedTravelMode").value;
-      const from = document.getElementById("travelFrom").value;
-      const to = document.getElementById("travelTo").value || currentCountry.capital;
-      const luggageCost = Number(document.getElementById("luggageSelect").value);
-      const coupon = document.getElementById("travelCoupon").value.toUpperCase();
-      const baseFare = mode === "Flight" ? 320 : mode === "Hotel" ? 140 : 65;
-      const discount = coupon === "FLY25" || coupon === "GLOBE20" ? 0.25 : 0.10;
-      const finalTotal = ((baseFare + luggageCost) * (1 - discount)).toFixed(2);
-
-      document.getElementById("travelResultsBox").innerHTML = `
-        <div class="p-4 border rounded-xl bg-slate-50 space-y-2 text-xs">
-          <span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">BEST VALUE • ${Math.round(discount*100)}% COUPON APPLIED</span>
-          <h4 class="font-bold text-sm">${mode}: ${from} → ${to}</h4>
-          <p>Includes Extra Luggage Add-on (+$${luggageCost}) • Instant E-Ticket</p>
-          <p class="text-lg font-extrabold text-blue-700">$${finalTotal} USD</p>
-          <button onclick="openPaymentGateway('${mode} Booking (${from} to ${to}) - $${finalTotal}')" class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold">Book & Pay Now</button>
-        </div>
-      `;
-    }
-
-    const FX_RATES_USD = { USD: 1, INR: 84.10, EUR: 0.92, GBP: 0.79, JPY: 153.50, AED: 3.67 };
-    function convertCurrency() {
-      const amt = Number(document.getElementById("fxAmount").value) || 0;
-      const from = document.getElementById("fxFrom").value;
-      const to = document.getElementById("fxTo").value;
-      const inUSD = amt / FX_RATES_USD[from];
-      const converted = (inUSD * FX_RATES_USD[to]).toFixed(2);
-      document.getElementById("fxResultText").textContent = `${amt.toLocaleString()} ${from} = ${Number(converted).toLocaleString()} ${to}`;
-    }
-
-    const SHOP_PRODUCTS = [
-      { id: 1, name: "All-Weather Travel Jacket & Boots", cat: "CLOTHES", price: 65, img: "https://unsplash.com" },
-      { id: 2, name: "International Snacks, Coke, ThumsUp & Grocery Pack", cat: "GROCERIES", price: 22, img: "https://unsplash.com" },
-      { id: 3, name: "Travel First-Aid, Immunity & Health Kit", cat: "HEALTH", price: 29, img: "https://unsplash.com" },
-      { id: 4, name: "SPF 50 Sunscreen & Luxury Skincare Set", cat: "BEAUTY", price: 34, img: "https://unsplash.com" },
-      { id: 5, name: "Intimate & Adult Wellness Essentials Box (18+ Discreet)", cat: "ADULT", price: 45, img: "https://unsplash.com" },
-      { id: 6, name: "Traditional Ethnic & Resort Wear Collection", cat: "CLOTHES", price: 55, img: "https://unsplash.com" }
-    ];
-    let cart = [];
-
-    function filterShop(category) {
-      const grid = document.getElementById("shopGrid");
-      const filtered = category === "ALL" ? SHOP_PRODUCTS : SHOP_PRODUCTS.filter(p => p.cat === category);
-      grid.innerHTML = filtered.map(p => `
-        <div class="bg-white rounded-xl border shadow-sm overflow-hidden flex flex-col justify-between">
-          <img src="${p.img}" alt="${p.name}" class="h-36 w-full object-cover" />
-          <div class="p-3 space-y-2">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100">${p.cat}</span>
-            <h4 class="font-bold text-xs">${p.name}</h4>
-            <div class="flex items-center justify-between pt-1">
-              <span class="font-extrabold text-sm">$${p.price}</span>
-              <button onclick="addToCart(${p.id})" class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-3 py-1 rounded text-xs">+ Add to Cart</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function addToCart(id) {
-      const item = SHOP_PRODUCTS.find(p => p.id === id);
-      if (item.cat === "ADULT" && !confirm("Age Verification (18+): Confirm you are 18 years or older to add adult wellness products.")) return;
-      cart.push(item);
-      document.getElementById("cartCount").textContent = cart.length;
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const list = document.getElementById("cartItemsList");
-      list.innerHTML = cart.map(c => `<div class="flex justify-between border-b pb-1"><span>${c.name}</span><span class="font-bold">$${c.price}</span></div>`).join("");
-      const rawTotal = cart.reduce((sum, i) => sum + i.price, 0);
-      document.getElementById("cartTotalDisplay").textContent = `$${(rawTotal * 0.8).toFixed(2)}`;
-    }
-
-    function sendVerification(type) {
-      alert(`✅ 6-Digit ${type} Verification Code sent! (Use demo code: 123456)`);
-    }
-
-    function completeAuth() {
-      const name = document.getElementById("authName").value || "Verified Traveler";
-      const email = document.getElementById("authEmail").value || "traveler@globeverse195.com";
-      const phone = document.getElementById("authPhone").value || "+91 90000 00000";
-      const userObj = { name, email, phone, verified: true };
-      localStorage.setItem("globeverse_user", JSON.stringify(userObj));
-      document.getElementById("authBtn").textContent = `✅ ${name} (Verified)`;
-      closeModal("authModal");
-      alert("Account verified via Email & Mobile OTP! Your details and saved payments are stored securely for future visits.");
-    }
-
-    function checkSavedSession() {
-      const saved = localStorage.getItem("globeverse_user");
-      if (saved) {
-        const user = JSON.parse(saved);
-        document.getElementById("authBtn").textContent = `✅ ${user.name} (Saved)`;
-      }
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
-      document.getElementById(`tab-${tabId}`).classList.remove("hidden");
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("tab-active"));
-      document.getElementById(`btn-${tabId}`).classList.add("tab-active");
-    }
-
-    function openModal(id) { document.getElementById(id).classList.remove("hidden"); document.getElementById(id).classList.add("flex"); }
-    function closeModal(id) { document.getElementById(id).classList.add("hidden"); document.getElementById(id).classList.remove("flex"); }
-
-    function openPaymentGateway(title) {
-      document.getElementById("paymentItemTitle").textContent = `Order: ${title}`;
-      openModal("paymentModal");
-    }
-
-    function confirmPayment() {
-      const method = document.getElementById("paymentMethodSelect").value;
-      closeModal("paymentModal");
-      alert(`🎉 Payment Confirmed via ${method}!\nYour booking/order receipt has been saved to your verified profile.`);
-    }
-
-    function openLegalModal(title) {
-      document.getElementById("legalModalTitle").textContent = title;
-      document.getElementById("legalModalBody").textContent = `${title} — GlobeVerse 195 complies with international GDPR, PCI-DSS payment security, Google AdSense publisher policies, and local aviation/telecom regulations across all 195 UN countries.`;
-      openModal("legalModal");
-    }
-    let deferredInstallPrompt = null;
-
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  document.getElementById("installAppBtn").classList.remove("hidden");
+Use code with caution.
+document.getElementById("descBestTime").textContent = "October to April & Pleasant Shoulder Seasons (See live weather above)";
+document.getElementById("descClimate").textContent = Real-time temperature, wind speed, and humidity tracked live at coordinates (${currentCountry.lat.toFixed(2)}, ${currentCountry.lon.toFixed(2)}).;
+document.getElementById("descCities").textContent = ${currentCountry.capital}, Major Metro Hubs & Historic Towns;
+document.getElementById("descRiversLakes").textContent = currentCountry.rivers;
+document.getElementById("descBeaches").textContent = currentCountry.beaches;
+document.getElementById("descHistoric").textContent = currentCountry.historic;
+document.getElementById("descTemples").textContent = currentCountry.temples;
+document.getElementById("descStadiums").textContent = currentCountry.stadiums;
+document.getElementById("descFood").textContent = currentCountry.food;
+document.getElementById("descLocalApps").textContent = currentCountry.apps;
+document.querySelectorAll(".currentCountryLabel").forEach(el => el.textContent = currentCountry.name);
+document.getElementById("travelAppsHighlight").textContent = currentCountry.apps;
+document.getElementById("travelTo").value = currentCountry.capital;
+document.getElementById("rechargeCountryDisplay").value = ${currentCountry.name} (${currentCountry.currency});
+renderLandmarks();
+startWorldClock(currentCountry.tz);
+fetchLiveWeather(currentCountry.lat, currentCountry.lon);
+}
+function startWorldClock(timezone) {
+if (clockInterval) clearInterval(clockInterval);
+const update = () => {
+try {
+const str = new Intl.DateTimeFormat("en-US", {
+timeZone: timezone,
+weekday: "short", month: "short", day: "numeric",
+hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+}).format(new Date());
+document.getElementById("liveWorldClock").textContent = 🕒 Local Time (${timezone}): ${str};
+} catch (e) {
+document.getElementById("liveWorldClock").textContent = 🕒 UTC Time: ${new Date().toUTCString()};
+}
+};
+update();
+clockInterval = setInterval(update, 1000);
+}
+async function fetchLiveWeather(lat, lon) {
+const box = document.getElementById("liveWeatherBox");
+try {
+const res = await fetch(https://open-meteo.com{lat}&longitude=${lon}&current_weather=true);
+const data = await res.json();
+const w = data.current_weather;
+box.innerHTML = <span class="bg-emerald-900/80 border border-emerald-400/40 px-2.5 py-1 rounded font-semibold">🌡️ Exact Live Weather: ${w.temperature}°C | Wind: ${w.windspeed} km/h (Updated Live)</span>;
+} catch (e) {
+box.innerHTML = <span class="bg-emerald-900/80 px-2.5 py-1 rounded">🌡️ Live Climate: 26°C Clear Sky • Humidity 58%</span>;
+}
+}
+function renderLandmarks() {
+const gallery = document.getElementById("landmarkGallery");
+const items = [
+{ title: currentCountry.historic.split(",")[0], tag: "Historic Monument", img: currentCountry.img },
+{ title: currentCountry.temples.split(",")[0], tag: "Sacred Temple / Landmark", img: "unsplash.com" },
+{ title: currentCountry.beaches.split(",")[0], tag: "Beaches, Rivers & Lakes", img: "unsplash.com" },
+{ title: currentCountry.stadiums.split(",")[0], tag: "Sports & Stadium Arena", img: "unsplash.com" }
+];
+gallery.innerHTML = items.map(item => <div class="bg-white rounded-xl overflow-hidden shadow-sm border"> <img src="${item.img}" alt="${item.title}" class="h-36 w-full object-cover" /> <div class="p-3"> <span class="text-[10px] font-bold uppercase text-blue-600">${item.tag}</span> <h4 class="font-bold text-xs mt-0.5">${item.title}</h4> <button onclick="searchNearbyGoogle('${item.title}')" class="mt-2 text-[11px] text-emerald-700 font-semibold hover:underline">📍 Open in Maps →</button> </div> </div>).join("");
+}
+function launchExternalMap(provider) {
+const { lat, lon, name } = currentCountry;
+if (provider === "google") window.open(https://google.com{lat},${lon}, "_blank");
+if (provider === "apple") window.open(https://apple.com{lat},${lon}&q=${encodeURIComponent(name)}, "_blank");
+if (provider === "waze") window.open(https://waze.com{lat},${lon}&navigate=yes, "_blank");
+if (provider === "osm") window.open(https://openstreetmap.org{lat}/${lon}, "_blank");
+}
+function searchNearbyGoogle(query) {
+const fullQuery = ${query} in ${currentCountry.capital}, ${currentCountry.name};
+window.open(https://google.com{encodeURIComponent(fullQuery)}, "_blank");
+}
+function setTravelMode(mode) {
+document.getElementById("selectedTravelMode").value = mode;
+document.querySelectorAll(".travel-mode-btn").forEach(btn => {
+btn.classList.remove("bg-blue-600", "text-white");
+btn.classList.add("bg-slate-100");
+if (btn.textContent.includes(mode.split(" ")[0])) {
+btn.classList.add("bg-blue-600", "text-white");
+btn.classList.remove("bg-slate-100");
+}
 });
+}
+function bookTravelNow() {
+const mode = document.getElementById("selectedTravelMode").value;
+const from = document.getElementById("travelFrom").value;
+const to = document.getElementById("travelTo").value || currentCountry.capital;
+const luggageCost = Number(document.getElementById("luggageSelect").value);
+const coupon = document.getElementById("travelCoupon").value.toUpperCase();
+const baseFare = mode === "Flight" ? 320 : mode === "Hotel" ? 140 : 65;
+const discount = coupon === "FLY25" || coupon === "GLOBE20" ? 0.25 : 0.10;
+const finalTotal = ((baseFare + luggageCost) * (1 - discount)).toFixed(2);
+document.getElementById("travelResultsBox").innerHTML = `
 
+BEST VALUE • ${Math.round(discount*100)}% COUPON APPLIED
+${mode}: ${from} → ${to}
+Includes Extra Luggage Add-on (+$${luggageCost}) • Instant E-Ticket
+$${finalTotal} USD
+Book & Pay Now
+
+`;
+}
+const FX_RATES_USD = { USD: 1, INR: 84.10, EUR: 0.92, GBP: 0.79, JPY: 153.50, AED: 3.67 };
+function convertCurrency() {
+const amt = Number(document.getElementById("fxAmount").value) || 0;
+const from = document.getElementById("fxFrom").value;
+const to = document.getElementById("fxTo").value;
+const inUSD = amt / FX_RATES_USD[from];
+const converted = (inUSD * FX_RATES_USD[to]).toFixed(2);
+document.getElementById("fxResultText").textContent = ${amt.toLocaleString()} ${from} = ${Number(converted).toLocaleString()} ${to};
+}
+const SHOP_PRODUCTS = [
+{ id: 1, name: "All-Weather Travel Jacket & Boots", cat: "CLOTHES", price: 65, img: "unsplash.com" },
+{ id: 2, name: "International Snacks, Coke, ThumsUp & Grocery Pack", cat: "GROCERIES", price: 22, img: "unsplash.com" },
+{ id: 3, name: "Travel First-Aid, Immunity & Health Kit", cat: "HEALTH", price: 29, img: "unsplash.com" },
+{ id: 4, name: "SPF 50 Sunscreen & Luxury Skincare Set", cat: "BEAUTY", price: 34, img: "unsplash.com" },
+{ id: 5, name: "Intimate & Adult Wellness Essentials Box (18+ Discreet)", cat: "ADULT", price: 45, img: "unsplash.com" },
+{ id: 6, name: "Traditional Ethnic & Resort Wear Collection", cat: "CLOTHES", price: 55, img: "unsplash.com" }
+];
+let cart = [];
+function filterShop(category) {
+const grid = document.getElementById("shopGrid");
+const filtered = category === "ALL" ? SHOP_PRODUCTS : SHOP_PRODUCTS.filter(p => p.cat === category);
+grid.innerHTML = filtered.map(p => <div class="bg-white rounded-xl border shadow-sm overflow-hidden flex flex-col justify-between"> <img src="${p.img}" alt="${p.name}" class="h-36 w-full object-cover" /> <div class="p-3 space-y-2"> <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100">${p.cat}</span> <h4 class="font-bold text-xs">${p.name}</h4> <div class="flex items-center justify-between pt-1"> <span class="font-extrabold text-sm">$${p.price}</span> <button onclick="addToCart(${p.id})" class="bg-amber-500 hover:bg-amber-600 text-black font-bold px-3 py-1 rounded text-xs">+ Add to Cart</button> </div> </div> </div>).join("");
+}
+function addToCart(id) {
+const item = SHOP_PRODUCTS.find(p => p.id === id);
+if (item.cat === "ADULT" && !confirm("Age Verification (18+): Confirm you are 18 years or older to add adult wellness products.")) return;
+cart.push(item);
+document.getElementById("cartCount").textContent = cart.length;
+updateCartUI();
+}
+function updateCartUI() {
+const list = document.getElementById("cartItemsList");
+list.innerHTML = cart.map(c => <div class="flex justify-between border-b pb-1"><span>${c.name}</span><span class="font-bold">$${c.price}</span></div>).join("");
+const rawTotal = cart.reduce((sum, i) => sum + i.price, 0);
+document.getElementById("cartTotalDisplay").textContent = $${(rawTotal * 0.8).toFixed(2)};
+}
+function sendVerification(type) {
+alert(✅ 6-Digit ${type} Verification Code sent! (Use demo code: 123456));
+}
+function completeAuth() {
+const name = document.getElementById("authName").value || "Verified Traveler";
+const email = document.getElementById("authEmail").value || "traveler@globeverse195.com";
+const phone = document.getElementById("authPhone").value || "+91 90000 00000";
+const userObj = { name, email, phone, verified: true };
+localStorage.setItem("globeverse_user", JSON.stringify(userObj));
+document.getElementById("authBtn").textContent = ✅ ${name} (Verified);
+closeModal("authModal");
+alert("Account verified via Email & Mobile OTP! Your details and saved payments are stored securely for future visits.");
+}
+function checkSavedSession() {
+const saved = localStorage.getItem("globeverse_user");
+if (saved) {
+const user = JSON.parse(saved);
+document.getElementById("authBtn").textContent = ✅ ${user.name} (Saved);
+}
+}
+function switchTab(tabId) {
+document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
+document.getElementById(tab-${tabId}).classList.remove("hidden");
+document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("tab-active"));
+document.getElementById(btn-${tabId}).classList.add("tab-active");
+}
+function openModal(id) { document.getElementById(id).classList.remove("hidden"); document.getElementById(id).classList.add("flex"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); document.getElementById(id).classList.remove("flex"); }
+function openPaymentGateway(title) {
+document.getElementById("paymentItemTitle").textContent = Order: ${title};
+openModal("paymentModal");
+}
+function confirmPayment() {
+const method = document.getElementById("paymentMethodSelect").value;
+closeModal("paymentModal");
+alert(🎉 Payment Confirmed via ${method}!\nYour booking/order receipt has been saved to your verified profile.);
+}
+function openLegalModal(title) {
+document.getElementById("legalModalTitle").textContent = title;
+document.getElementById("legalModalBody").textContent = ${title} — GlobeVerse 195 complies with international GDPR, PCI-DSS payment security, Google AdSense publisher policies, and local aviation/telecom regulations across all 195 UN countries.;
+openModal("legalModal");
+}
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+e.preventDefault();
+deferredInstallPrompt = e;
+const btn = document.getElementById("installAppBtn");
+if (btn) btn.classList.remove("hidden");
+});
 async function installPWA() {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  const { outcome } = await deferredInstallPrompt.userChoice;
-  if (outcome === "accepted") {
-    document.getElementById("installAppBtn").classList.add("hidden");
-  }
-  deferredInstallPrompt = null;
+if (!deferredInstallPrompt) return;
+deferredInstallPrompt.prompt();
+const { outcome } = await deferredInstallPrompt.userChoice;
+if (outcome === "accepted") {
+document.getElementById("installAppBtn").classList.add("hidden");
 }
-    window.onload = () => {
-      initCountries();
-      filterShop("ALL");
-      checkSavedSession();
-      if ("serviceWorker" in navigator) {
-  navigator.serviceWorker
-    .register("./sw.js")
-    .then(() => console.log("GlobeVerse 195 PWA Service Worker Registered"))
-    .catch((err) => console.error("SW registration failed:", err));
+deferredInstallPrompt = null;
 }
-
-    };
+window.onload = () => {
+initCountries();
+filterShop("ALL");
+checkSavedSession();
+if ("serviceWorker" in navigator) {
+navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+};
   </script>
 </body>
 </html>
