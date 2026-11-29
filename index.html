@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#1d4ed8" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="apple-touch-icon" href="https://flaticon.com" />
   <title>GlobeVerse 195 — Global Travel, Fintech, Maps, Recharge & Shopping Super-App</title>
   <meta name="description" content="Explore all 195 countries, live world clock, exact weather, flights, hotels, currency exchange, global mobile recharge, nearby essentials, and shopping." />
   <script src="https://tailwindcss.com"></script>
@@ -878,6 +883,13 @@
       initCountries();
       filterShop("ALL");
       checkSavedSession();
+      if ("serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("./sw.js")
+    .then(() => console.log("GlobeVerse 195 PWA Service Worker Registered"))
+    .catch((err) => console.error("SW registration failed:", err));
+}
+
     };
   </script>
 </body>
