@@ -1,0 +1,26 @@
+{
+  "name": "GlobeVerse 195 — Global Travel, Fintech & Shopping Super-App",
+  "short_name": "GlobeVerse 195",
+  "description": "Explore all 195 countries, live world clocks, weather, flights, hotels, currency exchange, global mobile recharge, nearby essentials, and shopping.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "categories": ["travel", "finance", "shopping", "navigation"],
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
