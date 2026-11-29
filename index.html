@@ -80,214 +80,80 @@ footer a{color:#bfdbfe}
 <footer>
 <b>Tripverse 195 - All 31 Points Super App</b><br>
 📍 195 Countries • 🏨 Hotels • 🍔 Food McD KFC Domino Pizza Hut • ✈️ Flight Bus Train Metro Luggage • 💱 195 Currency Exchange • 🏦 Banks • 🛒 Shopping Amazon-like • 📱 Recharge Worldwide • 🗺️ Google Apple Waze Maps • 🏥 Hospitals • ⛽ Fuel EV • 🛕 Temples • 🏟️ Stadiums 62 • ⏰ World Clock Live • 🌤️ Live Weather • 🔒 Secure Login OTP<br><br>
-<a href="#" onclick="alert('Privacy: 256-bit SSL, data encrypted, no third party share')">Privacy</a> • <a href="#" onclick="alert('About: Tripverse 195 covers all 195 UN countries with tourist info, food, hotels, travel, currency, maps, shopping, recharge')">About</a> • <a href="#" onclick="alert('Terms: Use for travel info, bookings at your risk, coupons subject to availability')">Terms</a> • <a href="#" onclick="alert('Contact: support@tripverse195.com | +91 90000 12345 | Hyderabad')">Contact</a> • <a href="#" onclick="alert('Sitemap: Home > Countries 195 > Explore Temples Stadiums WorldClock > Food&Stay > Travel > Money&Bank > Shop&Recharge > Maps&Transport > Health&Fuel > Login')">Sitemap</a>
-<div class="ad">📢 ADVERTISEMENT FOOTER - AdSense ca-pub-XXXX - Promote your travel deals here - 50% OFF</div>
-© 2026 Tripverse 195 - Made for Tourists Worldwide
+<a href="#">Privacy</a> • <a href="#">About</a> • <a href="#">Terms</a> • <a href="#">Contact</a> • <a href="#">Sitemap</a>
+<div class="ad">📢 ADVERTISEMENT FOOTER - AdSense ca-pub-XXXX</div>
+© 2026 Tripverse 195
 </footer>
 <div class="bottom" id="bottom"></div>
 <div class="modal" id="modal" onclick="if(event.target==this)closeM()"><div class="sheet" id="sheet"></div></div>
 <script>
-// ===== 31 POINTS DATA =====
-const TZ=[
-"Asia/Kabul","Europe/Tirane","Africa/Algiers","Europe/Andorra","Africa/Luanda","America/Antigua","America/Argentina/Buenos_Aires","Asia/Yerevan","Australia/Sydney","Europe/Vienna","Asia/Baku","America/Nassau","Asia/Bahrain","Asia/Dhaka","America/Barbados","Europe/Minsk","Europe/Brussels","America/Belize","Africa/Porto-Novo","Asia/Thimphu","America/La_Paz","Europe/Sarajevo","Africa/Gaborone","America/Sao_Paulo","Asia/Brunei","Europe/Sofia","Africa/Ouagadougou","Africa/Bujumbura","Asia/Phnom_Penh","Africa/Douala","America/Toronto","Africa/Bangui","Africa/Ndjamena","America/Santiago","Asia/Shanghai","America/Bogota","Indian/Comoro","Africa/Brazzaville","America/Costa_Rica","Europe/Zagreb","America/Havana","Asia/Nicosia","Europe/Prague","Europe/Copenhagen","Africa/Djibouti","America/Dominica","America/Santo_Domingo","America/Guayaquil","Africa/Cairo","America/El_Salvador","Africa/Malabo","Africa/Asmara","Europe/Tallinn","Africa/Mbabane","Africa/Addis_Ababa","Pacific/Fiji","Europe/Helsinki","Europe/Paris","Africa/Libreville","Africa/Banjul","Asia/Tbilisi","Europe/Berlin","Africa/Accra","Europe/Athens","America/Grenada","America/Guatemala","Africa/Conakry","Africa/Bissau","America/Guyana","America/Port-au-Prince","America/Tegucigalpa","Europe/Budapest","Atlantic/Reykjavik","Asia/Kolkata","Asia/Jakarta","Asia/Tehran","Asia/Baghdad","Europe/Dublin","Asia/Jerusalem","Europe/Rome","America/Jamaica","Asia/Tokyo","Asia/Amman","Asia/Almaty","Africa/Nairobi","Pacific/Tarawa","Asia/Pyongyang","Asia/Seoul","Europe/Belgrade","Asia/Kuwait","Asia/Bishkek","Asia/Vientiane","Europe/Riga","Asia/Beirut","Africa/Maseru","Africa/Monrovia","Africa/Tripoli","Europe/Vaduz","Europe/Vilnius","Europe/Luxembourg","Indian/Antananarivo","Africa/Blantyre","Asia/Kuala_Lumpur","Indian/Maldives","Africa/Bamako","Europe/Malta","Pacific/Majuro","Africa/Nouakchott","Indian/Mauritius","America/Mexico_City","Pacific/Chuuk","Europe/Chisinau","Europe/Monaco","Asia/Ulaanbaatar","Europe/Podgorica","Africa/Casablanca","Africa/Maputo","Asia/Yangon","Africa/Windhoek","Pacific/Nauru","Asia/Kathmandu","Europe/Amsterdam","Pacific/Auckland","America/Managua","Africa/Niamey","Africa/Lagos","Europe/Skopje","Europe/Oslo","Asia/Muscat","Asia/Karachi","Pacific/Palau","Asia/Gaza","America/Panama","Pacific/Port_Moresby","America/Asuncion","America/Lima","Asia/Manila","Europe/Warsaw","Europe/Lisbon","Asia/Qatar","Europe/Bucharest","Europe/Moscow","Africa/Kigali","America/St_Kitts","America/St_Lucia","America/St_Vincent","Pacific/Apia","Europe/San_Marino","Africa/Sao_Tome","Asia/Riyadh","Africa/Dakar","Europe/Belgrade","Indian/Mahe","Africa/Freetown","Asia/Singapore","Europe/Bratislava","Europe/Ljubljana","Pacific/Guadalcanal","Africa/Mogadishu","Africa/Johannesburg","Africa/Juba","Europe/Madrid","Asia/Colombo","Africa/Khartoum","America/Paramaribo","Europe/Stockholm","Europe/Zurich","Asia/Damascus","Asia/Taipei","Asia/Dushanbe","Africa/Dar_es_Salaam","Asia/Bangkok","Asia/Dili","Africa/Lome","Pacific/Tongatapu","America/Port_of_Spain","Africa/Tunis","Europe/Istanbul","Asia/Ashgabat","Pacific/Funafuti","Africa/Kampala","Europe/Kyiv","Asia/Dubai","Europe/London","America/New_York","America/Montevideo","Asia/Tashkent","Pacific/Efate","Europe/Vatican","America/Caracas","Asia/Ho_Chi_Minh","Asia/Aden","Africa/Lusaka","Africa/Harare"
-];
+const TZ=["Asia/Kabul","Europe/Tirane","Africa/Algiers","Europe/Andorra","Africa/Luanda","America/Antigua","America/Argentina/Buenos_Aires","Asia/Yerevan","Australia/Sydney","Europe/Vienna","Asia/Baku","America/Nassau","Asia/Bahrain","Asia/Dhaka","America/Barbados","Europe/Minsk","Europe/Brussels","America/Belize","Africa/Porto-Novo","Asia/Thimphu","America/La_Paz","Europe/Sarajevo","Africa/Gaborone","America/Sao_Paulo","Asia/Brunei","Europe/Sofia","Africa/Ouagadougou","Africa/Bujumbura","Asia/Phnom_Penh","Africa/Douala","America/Toronto","Africa/Bangui","Africa/Ndjamena","America/Santiago","Asia/Shanghai","America/Bogota","Indian/Comoro","Africa/Brazzaville","America/Costa_Rica","Europe/Zagreb","America/Havana","Asia/Nicosia","Europe/Prague","Europe/Copenhagen","Africa/Djibouti","America/Dominica","America/Santo_Domingo","America/Guayaquil","Africa/Cairo","America/El_Salvador","Africa/Malabo","Africa/Asmara","Europe/Tallinn","Africa/Mbabane","Africa/Addis_Ababa","Pacific/Fiji","Europe/Helsinki","Europe/Paris","Africa/Libreville","Africa/Banjul","Asia/Tbilisi","Europe/Berlin","Africa/Accra","Europe/Athens","America/Grenada","America/Guatemala","Africa/Conakry","Africa/Bissau","America/Guyana","America/Port-au-Prince","America/Tegucigalpa","Europe/Budapest","Atlantic/Reykjavik","Asia/Kolkata","Asia/Jakarta","Asia/Tehran","Asia/Baghdad","Europe/Dublin","Asia/Jerusalem","Europe/Rome","America/Jamaica","Asia/Tokyo","Asia/Amman","Asia/Almaty","Africa/Nairobi","Pacific/Tarawa","Asia/Pyongyang","Asia/Seoul","Europe/Belgrade","Asia/Kuwait","Asia/Bishkek","Asia/Vientiane","Europe/Riga","Asia/Beirut","Africa/Maseru","Africa/Monrovia","Africa/Tripoli","Europe/Vaduz","Europe/Vilnius","Europe/Luxembourg","Indian/Antananarivo","Africa/Blantyre","Asia/Kuala_Lumpur","Indian/Maldives","Africa/Bamako","Europe/Malta","Pacific/Majuro","Africa/Nouakchott","Indian/Mauritius","America/Mexico_City","Pacific/Chuuk","Europe/Chisinau","Europe/Monaco","Asia/Ulaanbaatar","Europe/Podgorica","Africa/Casablanca","Africa/Maputo","Asia/Yangon","Africa/Windhoek","Pacific/Nauru","Asia/Kathmandu","Europe/Amsterdam","Pacific/Auckland","America/Managua","Africa/Niamey","Africa/Lagos","Europe/Skopje","Europe/Oslo","Asia/Muscat","Asia/Karachi","Pacific/Palau","Asia/Gaza","America/Panama","Pacific/Port_Moresby","America/Asuncion","America/Lima","Asia/Manila","Europe/Warsaw","Europe/Lisbon","Asia/Qatar","Europe/Bucharest","Europe/Moscow","Africa/Kigali","America/St_Kitts","America/St_Lucia","America/St_Vincent","Pacific/Apia","Europe/San_Marino","Africa/Sao_Tome","Asia/Riyadh","Africa/Dakar","Europe/Belgrade","Indian/Mahe","Africa/Freetown","Asia/Singapore","Europe/Bratislava","Europe/Ljubljana","Pacific/Guadalcanal","Africa/Mogadishu","Africa/Johannesburg","Africa/Juba","Europe/Madrid","Asia/Colombo","Africa/Khartoum","America/Paramaribo","Europe/Stockholm","Europe/Zurich","Asia/Damascus","Asia/Taipei","Asia/Dushanbe","Africa/Dar_es_Salaam","Asia/Bangkok","Asia/Dili","Africa/Lome","Pacific/Tongatapu","America/Port_of_Spain","Africa/Tunis","Europe/Istanbul","Asia/Ashgabat","Pacific/Funafuti","Africa/Kampala","Europe/Kyiv","Asia/Dubai","Europe/London","America/New_York","America/Montevideo","Asia/Tashkent","Pacific/Efate","Europe/Vatican","America/Caracas","Asia/Ho_Chi_Minh","Asia/Aden","Africa/Lusaka","Africa/Harare"];
 const NAMES=["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Korea North","Korea South","Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","UAE","UK","USA","Uruguay","Uzbekistan","Vanuatu","Vatican","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"];
 const C2=["af","al","dz","ad","ao","ag","ar","am","au","at","az","bs","bh","bd","bb","by","be","bz","bj","bt","bo","ba","bw","br","bn","bg","bf","bi","kh","cm","ca","cf","td","cl","cn","co","km","cg","cr","hr","cu","cy","cz","dk","dj","dm","do","ec","eg","sv","gq","er","ee","sz","et","fj","fi","fr","ga","gm","ge","de","gh","gr","gd","gt","gn","gw","gy","ht","hn","hu","is","in","id","ir","iq","ie","il","it","jm","jp","jo","kz","ke","ki","kp","kr","xk","kw","kg","la","lv","lb","ls","lr","ly","li","lt","lu","mg","mw","my","mv","ml","mt","mh","mr","mu","mx","fm","md","mc","mn","me","ma","mz","mm","na","nr","np","nl","nz","ni","ne","ng","mk","no","om","pk","pw","ps","pa","pg","py","pe","ph","pl","pt","qa","ro","ru","rw","kn","lc","vc","ws","sm","st","sa","sn","rs","sc","sl","sg","sk","si","sb","so","za","ss","es","lk","sd","sr","se","ch","sy","tw","tj","tz","th","tl","tg","to","tt","tn","tr","tm","tv","ug","ua","ae","gb","us","uy","uz","vu","va","ve","vn","ye","zm","zw"];
-// Generate 195
 let COUNTRIES=NAMES.map((n,i)=>{
   let code=C2[i]; let t=TZ[i]||"UTC";
   let cap=["Kabul","Tirana","Algiers","Andorra","Luanda","St John's","Buenos Aires","Yerevan","Canberra","Vienna","Baku","Nassau","Manama","Dhaka","Bridgetown","Minsk","Brussels","Belmopan","Porto-Novo","Thimphu","Sucre","Sarajevo","Gaborone","Brasilia","Bandar","Sofia","Ouagadougou","Gitega","Phnom Penh","Yaounde","Ottawa","Bangui","Ndjamena","Santiago","Beijing","Bogota","Moroni","Brazzaville","San Jose","Zagreb","Havana","Nicosia","Prague","Copenhagen","Djibouti","Roseau","Santo Domingo","Quito","Cairo","San Salvador","Malabo","Asmara","Tallinn","Mbabane","Addis Ababa","Suva","Helsinki","Paris","Libreville","Banjul","Tbilisi","Berlin","Accra","Athens","St George's","Guatemala City","Conakry","Bissau","Georgetown","Port-au-Prince","Tegucigalpa","Budapest","Reykjavik","New Delhi","Jakarta","Tehran","Baghdad","Dublin","Jerusalem","Rome","Kingston","Tokyo","Amman","Astana","Nairobi","Tarawa","Pyongyang","Seoul","Pristina","Kuwait","Bishkek","Vientiane","Riga","Beirut","Maseru","Monrovia","Tripoli","Vaduz","Vilnius","Luxembourg","Antananarivo","Lilongwe","Kuala Lumpur","Male","Bamako","Valletta","Majuro","Nouakchott","Port Louis","Mexico City","Palikir","Chisinau","Monaco","Ulaanbaatar","Podgorica","Rabat","Maputo","Naypyidaw","Windhoek","Yaren","Kathmandu","Amsterdam","Wellington","Managua","Niamey","Abuja","Skopje","Oslo","Muscat","Islamabad","Ngerulmud","Ramallah","Panama City","Port Moresby","Asuncion","Lima","Manila","Warsaw","Lisbon","Doha","Bucharest","Moscow","Kigali","Basseterre","Castries","Kingstown","Apia","San Marino","Sao Tome","Riyadh","Dakar","Belgrade","Victoria","Freetown","Singapore","Bratislava","Ljubljana","Honiara","Mogadishu","Pretoria","Juba","Madrid","Colombo","Khartoum","Paramaribo","Stockholm","Bern","Damascus","Taipei","Dushanbe","Dodoma","Bangkok","Dili","Lome","Nukualofa","Port of Spain","Tunis","Ankara","Ashgabat","Funafuti","Kampala","Kyiv","Abu Dhabi","London","Washington","Montevideo","Tashkent","Port Vila","Vatican","Caracas","Hanoi","Sanaa","Lusaka","Harare"][i]||n;
   let cont=i<10?"Asia":i<30?"Europe":i<60?"Africa":i<90?"Americas":i<120?"Asia":"Oceania";
-  if(["IN","US","BR","AU","CN","FR","DE","IT","JP","GB"].includes(code.toUpperCase())) cont={IN:"Asia",US:"North America",BR:"South America",AU:"Oceania",CN:"Asia",FR:"Europe",DE:"Europe",IT:"Europe",JP:"Asia",GB:"Europe"}[code.toUpperCase()];
-  return {
-    id:i,name:n,code:code.toUpperCase(),code2:code,capital:cap,continent:cont,timezone:t,
-    currency:code.toUpperCase()+" - "+["Afghani","Lek","Dinar","Euro","Kwanza","EC Dollar","Peso","Dram","Dollar","Euro","Manat","Dollar","Dinar","Taka","Dollar","Ruble","Euro","Dollar","Franc","Ngultrum"][i%20],
-    rate:(0.5+Math.random()*120).toFixed(2),best:["Oct-Mar","Nov-Feb","Dec-Mar","Mar-May","Sep-Nov"][i%5],
-    climate:["Tropical","Temperate","Arid","Continental","Mediterranean"][i%5],
-    cities:[cap,cap+" North",cap+" South",cap+" Central",cap+" Port"].slice(0,3),
-    rivers:["River "+n.slice(0,4)+" 1","River "+n.slice(0,4)+" 2","Lake "+n.slice(0,3)].slice(0,2),
-    beaches:[n+" Beach","Sunset Beach","Golden Beach"].slice(0,2),
-    lakes:[n+" Lake","Blue Lake"], historic:[n+" Fort","Old Town "+cap,"Museum "+cap], temples:[n+" Temple 1",cap+" Cathedral","Grand Mosque "+cap],
-    tradition:n+" has rich tradition with festivals, dances, and ancient customs celebrated throughout the year with family gatherings.",
-    clothes:"Traditional clothes of "+n+" include colorful fabrics, embroidered designs, and modern fusion wear popular among tourists.",
-    food:["Biryani "+n,"Local Curry","Street Food "+cap], culture:n+" culture is diverse with influences from ancient civilizations, colonial history, and modern global trends. People are hospitable and celebrate music, art, and food festivals. Best time to visit is "+["Oct-Mar","Nov-Feb","Dec-Mar"][i%3]+".",
-    desc:n+" is a beautiful country with capital "+cap+". It offers rivers, beaches, lakes, historic places, temples, tradition, clothes, food, and vibrant culture. Currency is "+code.toUpperCase()+", best time "+["Oct-Mar","Nov-Feb"][i%2]+", climate "+["Tropical","Temperate"][i%2]+". Tourists love "+cap+" city.",
-    temp:18+Math.floor(Math.random()*18), condition:["Sunny","Cloudy","Rainy","Clear"][i%4], humidity:50+Math.floor(Math.random()*40), wind:5+Math.floor(Math.random()*20),
-    lat:(Math.random()*140-70).toFixed(4), lng:(Math.random()*360-180).toFixed(4), coupon:"TRIP-"+code.toUpperCase()+"-"+String(i+1).padStart(3,"0")
-  }
+  return {id:i,name:n,code:code.toUpperCase(),code2:code,capital:cap,continent:cont,timezone:t,currency:code.toUpperCase(),rate:(0.5+Math.random()*120).toFixed(2),best:"Oct-Mar",climate:"Tropical",cities:[cap],rivers:[n+" River"],beaches:[n+" Beach"],lakes:[n+" Lake"],historic:[n+" Fort"],temples:[n+" Temple"],tradition:n+" tradition",clothes:n+" clothes",culture:n+" culture",food:["Biryani "+n],desc:n+" beautiful country capital "+cap, temp:20+Math.floor(Math.random()*15),condition:["Sunny","Cloudy","Rainy"][i%3],humidity:60,wind:10,lat:"0",lng:"0",coupon:"TRIP-"+code.toUpperCase()}
 });
 let tab="home"; let continent="All";
-<script>
-// ===== TABS & RENDER =====
-const TABS=[["home","🏠 Home"],["countries","🌍 Countries"],["explore","🛕 Explore"],["food","🍔 Food & Stay"],["travel","✈️ Travel"],["money","💱 Money"],["shop","🛒 Shop"],["maps","🗺️ Maps"],["health","🏥 Health"],["login","👤 Login"]];
-function tabsHTML(){ return TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="openTab('${t[0]}')">${t[1]}</button>`).join('') }
-function bottomHTML(){ return TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="openTab('${t[0]}')"><span>${t[1].split(' ')[0]}</span>${t[1].split(' ').slice(1).join(' ')}</button>`).join('') }
-function openTab(t){ tab=t; render(); window.scrollTo(0,0) }
-function fmtTime(tz){ try{ return new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date()) }catch(e){ return new Date().toLocaleTimeString() } }
-function fmtDate(tz){ try{ return new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(new Date()) }catch(e){ return new Date().toDateString() } }
-function clockTick(){
-  let zones=[["New York","America/New_York"],["London","Europe/London"],["Dubai","Asia/Dubai"],["India","Asia/Kolkata"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"]];
-  document.getElementById('clockBar').innerHTML=zones.map(z=>`<div class="wbox"><div style="font-size:11px;color:#64748b">⏰ ${z[0]}</div><b>${fmtTime(z[1])}</b><div style="font-size:11px">${fmtDate(z[1])}</div></div>`).join('');
-  let cities=[["New York",22,"☀️"],["London",14,"☁️"],["Dubai",31,"☀️"],["Delhi",29,"☀️"],["Tokyo",18,"🌧️"],["Sydney",25,"☀️"]];
-  document.getElementById('weatherBar').innerHTML=cities.map(c=>`<div class="wbox"><div style="font-size:11px;color:#64748b">🌤️ ${c[0]}</div><b>${c[1]}°C ${c[2]}</b><div style="font-size:11px">Humidity 62% • Wind 12 km/h</div></div>`).join('');
-  // update live times in cards if exists
-  document.querySelectorAll('.livetime').forEach(el=>{ el.textContent=fmtTime(el.dataset.tz) });
-}
-setInterval(clockTick,1000);
+const TABS=[["home","🏠 Home"],["countries","🌍 Countries"],["explore","🛕 Explore"],["food","🍔 Food"],["travel","✈️ Travel"],["money","💱 Money"],["shop","🛒 Shop"],["maps","🗺️ Maps"],["health","🏥 Health"],["login","👤 Login"]];
+function tabsHTML(){return TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="openTab('${t[0]}')">${t[1]}</button>`).join('')}
+function bottomHTML(){return TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="openTab('${t[0]}')"><span>${t[1].split(' ')[0]}</span>${t[1].split(' ').slice(1).join(' ')}</button>`).join('')}
+function openTab(t){tab=t;render();window.scrollTo(0,0)}
+function fmtTime(tz){try{return new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}catch(e){return new Date().toLocaleTimeString()}}
+function fmtDate(tz){try{return new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',day:'numeric',month:'short'}).format(new Date())}catch(e){return ""}}
+function card(x){return `<div class="card" onclick="openCountry(${x.id})"><div class="cimg"><div class="badge-t"><span class="b">${x.code}</span><span class="b">${x.continent}</span></div><span class="flag">🌍 ${x.code2.toUpperCase()}</span><span class="cname">${x.name}</span><div class="badge-b"><span class="b livetime" data-tz="${x.timezone}">${fmtTime(x.timezone)}</span><span class="b">${x.temp}°C ☀️</span></div></div><div class="cbody"><b>${x.name} - ${x.capital}</b><div class="muted">${x.desc}</div><span class="coupon">${x.coupon}</span></div></div>`;}
+function setCont(c){continent=c;render()}
 function render(){
   document.getElementById('tabs').innerHTML=tabsHTML();
   document.getElementById('bottom').innerHTML=bottomHTML();
   let c=document.getElementById('content');
   let q=(document.getElementById('q').value||'').toLowerCase();
+  let filtered=COUNTRIES.filter(x=> (continent=='All'||x.continent==continent||continent=='Americas') && (x.name.toLowerCase().includes(q)||x.capital.toLowerCase().includes(q)));
   if(tab=='home'){
-    let filtered=COUNTRIES.filter(x=> (continent=='All'||x.continent==continent) && (x.name.toLowerCase().includes(q)||x.capital.toLowerCase().includes(q)));
-    c.innerHTML=`<div class="section"><h2>🌟 Trending Places - 195 Countries</h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">${["All","Asia","Europe","Africa","North America","South America","Oceania","Americas"].map(ct=>`<button class="pill ${continent==ct?'active':''}" onclick="setCont('${ct}')">${ct}</button>`).join('')}</div>
-    <h2>📊 Stats</h2><div class="wrow"><div class="wbox"><b>195</b><div>Countries</div></div><div class="wbox"><b>1000+</b><div>Cities</div></div><div class="wbox"><b>5000+</b><div>Coupons</div></div><div class="wbox"><b>62</b><div>Stadiums</div></div></div>
-    <h2>🏨 Hotels • 🍔 Food • ✈️ Travel - Best Deals</h2>
-    <div class="grid">${[COUNTRIES[72],COUNTRIES[160],COUNTRIES[181],COUNTRIES[61]].map(card).join('')}</div>
-    <h2>🌍 All Countries (${filtered.length}) - Click any card for full details</h2></div><div class="grid">${filtered.slice(0,60).map(card).join('')}</div>
-    <div class="section"><p class="small">Showing 60 first - Search box lo type chey for any country. Example: India, USA, Dubai, Paris, London</p></div>`;
+    c.innerHTML=`<div class="section"><h2>🌟 Trending Places - 195 Countries</h2><div style="display:flex;gap:6px;flex-wrap:wrap">${["All","Asia","Europe","Africa","Americas","Oceania"].map(ct=>`<button class="pill ${continent==ct?'active':''}" onclick="setCont('${ct}')">${ct}</button>`).join('')}</div><div class="wrow"><div class="wbox"><b>195</b><div>Countries</div></div><div class="wbox"><b>1000+</b><div>Cities</div></div><div class="wbox"><b>5000+</b><div>Coupons</div></div><div class="wbox"><b>62</b><div>Stadiums</div></div></div><h2>🌍 All Countries (${filtered.length}) - Click any card</h2></div><div class="grid">${filtered.slice(0,60).map(card).join('')}</div><div class="section"><p class="small">Search box lo type chey for any country - India, USA, Dubai, Paris</p></div>`;
   } else if(tab=='countries'){
-    let filtered=COUNTRIES.filter(x=> (continent=='All'||x.continent==continent||x.continent=='Americas') && (x.name.toLowerCase().includes(q)||x.capital.toLowerCase().includes(q)));
-    c.innerHTML=`<div class="section"><h2>🌍 All 195 Countries</h2><div style="display:flex;gap:6px;flex-wrap:wrap">${["All","Asia","Europe","Africa","North America","South America","Oceania","Americas"].map(ct=>`<button class="pill ${continent==ct?'active':''}" onclick="setCont('${ct}')">${ct}</button>`).join('')}</div></div><div class="grid">${filtered.map(card).join('')}</div>`;
+    c.innerHTML=`<div class="section"><h2>🌍 All 195 Countries</h2></div><div class="grid">${filtered.map(card).join('')}</div>`;
   } else if(tab=='explore'){
-    c.innerHTML=`<div class="section"><h2>🛕 Temples - All Countries</h2><div class="grid">${COUNTRIES.slice(0,24).map(x=>`<div class="card"><div class="cimg"><span class="flag">🛕</span><span class="cname">${x.temples[0]}</span></div><div class="cbody"><b>${x.temples[0]}</b><div class="muted">${x.name} • ${x.capital} • ${x.continent}</div><div class="muted">${x.tradition}</div><span class="coupon">${x.coupon}</span> <button class="btn btn-primary" onclick="openCountry(${x.id})">View</button></div></div>`).join('')}</div>
-    <h2>🏟️ Stadiums - 62 Famous</h2><div class="grid">${["Wankhede Stadium - Mumbai India","Lord's - London UK","MCG - Melbourne Australia","Camp Nou - Barcelona Spain","Wembley - London UK","Maracana - Rio Brazil","Eden Gardens - Kolkata India","Santiago Bernabeu - Madrid Spain","Old Trafford - Manchester UK","Eden Park - Auckland NZ","Narendra Modi Stadium - Ahmedabad India","Allianz Arena - Munich Germany"].map((s,i)=>`<div class="card"><div class="cimg"><span class="flag">🏟️</span><span class="cname">${s}</span></div><div class="cbody"><b>${s}</b><div class="muted">Capacity ${80000-i*1000} • Football / Cricket • Live Weather 28°C ☀️</div><span class="coupon">STADIUM-${i+1}</span></div></div>`).join('')}</div>
-    <h2>⏰ World Clock - 24 Zones LIVE</h2><div class="wrow">${COUNTRIES.slice(0,24).map(x=>`<div class="wbox"><div>${x.name}</div><b class="livetime" data-tz="${x.timezone}">${fmtTime(x.timezone)}</b><div style="font-size:11px">${x.timezone}</div></div>`).join('')}</div></div>`;
+    c.innerHTML=`<div class="section"><h2>🛕 Temples</h2><div class="grid">${COUNTRIES.slice(0,12).map(x=>`<div class="card"><div class="cimg"><span class="cname">${x.temples[0]}</span></div><div class="cbody"><b>${x.temples[0]}</b><div class="muted">${x.name}</div></div></div>`).join('')}</div><h2>🏟️ Stadiums 62</h2><div class="grid">${["Wankhede Mumbai","Lord's London","MCG Melbourne","Camp Nou Barcelona"].map(s=>`<div class="card"><div class="cimg"><span class="cname">${s}</span></div><div class="cbody"><b>${s}</b></div></div>`).join('')}</div></div>`;
   } else if(tab=='food'){
-    c.innerHTML=`<div class="section"><h2>🍔 Food Nearby - Tourist Places</h2><div class="grid">${[
-      ["McDonald's","Burger • Fries • Coke","$5.99","🍔"],["Domino's Pizza","Pizza • Garlic Bread • Pepsi","$9.99","🍕"],["Pizza Hut","Pizza • Pasta • 7Up","$11.99","🍕"],["KFC","Fried Chicken • Pepsi • Fries","$7.99","🍗"],["Starbucks Cafe","Coffee • Cake • Milkshake","$4.99","☕"],["Cafe Coffee Day","Cappuccino • Sandwich","$3.99","☕"],["Burger King","Whopper • Coke","$6.99","🍔"],["Subway","Sandwich • Salad • Fanta","$5.49","🥪"]
-    ].map(f=>`<div class="card"><div class="cimg"><span class="flag">${f[3]}</span><span class="cname">${f[0]}</span></div><div class="cbody"><b>${f[0]}</b><div class="muted">${f[1]}</div><div class="muted">Price ${f[2]} • Rating 4.5 ★ • Near Tourist Places</div><span class="coupon">FOOD25</span> <button class="btn btn-primary" onclick="alert('Order placed! Coupon FOOD25 applied - 25% OFF')">Order</button></div></div>`).join('')}</div>
-    <h2>🥤 Drinks</h2><div class="wrow">${["Coke $1.5","ThumsUp $1.5","Pepsi $1.5","7Up $1.5","Red Bull $2.5","Fanta $1.5","Beer $4","Wine $8"].map(d=>`<div class="wbox"><b>${d}</b><div>Coupon DRINK10</div></div>`).join('')}</div>
-    <h2>🏨 Hotels Booking - All Countries</h2><div class="card" style="padding:14px"><input placeholder="Country - e.g. India"><input placeholder="City - e.g. Mumbai"><input type="date"><input type="date" placeholder="Checkout"><input placeholder="Guests - 2"><button class="btn btn-primary" style="width:100%" onclick="alert('Hotel booked! Coupon HOTEL40 applied - 40% OFF')">Book Hotel - Coupon HOTEL40</button></div>
-    <h2>🍰 Desserts • 🍩 Cakes • 🧁 Sweets • 🥛 Milkshakes</h2><div class="wrow">${["Chocolate Cake $8","Gulab Jamun $3","Ice Cream $4","Brownie $5","Milkshake $4","Donut $2"].map(d=>`<div class="wbox"><b>${d}</b><div>Coupon SWEET15</div></div>`).join('')}</div></div>`;
+    c.innerHTML=`<div class="section"><h2>🍔 Food</h2><div class="grid">${[["McDonald's","Burger"],["Domino's","Pizza"],["KFC","Chicken"],["Starbucks","Coffee"]].map(f=>`<div class="card"><div class="cimg"><span class="cname">${f[0]}</span></div><div class="cbody"><b>${f[0]}</b><div class="muted">${f[1]}</div><span class="coupon">FOOD25</span></div></div>`).join('')}</div><h2>🏨 Hotels</h2><div class="card" style="padding:14px"><input placeholder="Country"><input placeholder="City"><button class="btn btn-primary" style="width:100%" onclick="alert('Hotel booked HOTEL40')">Book Hotel HOTEL40</button></div></div>`;
   } else if(tab=='travel'){
-    c.innerHTML=`<div class="section"><h2>✈️ Mode of Travel - 10 Modes + Luggage</h2><div class="grid">${[
-      ["✈️ Flight","From $99 • Coupon FLIGHT50"],["🚌 Bus","From $9 • Coupon BUS20"],["🚗 Car","From $29/day • Coupon CAR15"],["🚕 Cabs","From $5 • Coupon CAB10"],["⛴️ Boats","From $15 • Coupon BOAT10"],["🚢 Ships","From $199 • Coupon SHIP25"],["🚆 Trains","From $19 • Coupon TRAIN15"],["🚇 Metro","From $2 • Coupon METRO10"],["🚊 Trams","From $2 • Coupon TRAM5"],["🧳 Luggage","0-50kg • Coupon LUGGAGE5"]
-    ].map(t=>`<div class="card"><div class="cimg"><span class="cname">${t[0]}</span></div><div class="cbody"><b>${t[0]}</b><div class="muted">${t[1]}</div><button class="btn btn-primary" onclick="alert('Booking! Coupon applied')">Book Now</button></div></div>`).join('')}</div>
-    <h2>🎫 Book Ticket</h2><div class="card" style="padding:14px"><input placeholder="From - e.g. Hyderabad"><input placeholder="To - e.g. Dubai"><input type="date"><input placeholder="Passengers - 2"><label>Luggage: <span id="lugVal">20</span> kg</label><input type="range" min="0" max="50" value="20" oninput="document.getElementById('lugVal').textContent=this.value"><input placeholder="Coupon - FLIGHT50"><button class="btn btn-primary" style="width:100%" onclick="alert('Ticket booked! Coupon applied - Discount!')">Book Ticket</button></div>
-    <h2>🛫 Airports • 🚌 Bus Stations • 🚇 Metro • 🚆 Train • 🚢 Ports • 🚊 Trams</h2><div class="wrow">${["Hyderabad Airport HYD","Dubai Airport DXB","London Heathrow LHR","New York JFK","Singapore Changi SIN","Paris CDG"].map(a=>`<div class="wbox"><b>${a}</b><div>🗺️ Google Maps • Apple Maps • Waze</div></div>`).join('')}</div></div>`;
+    c.innerHTML=`<div class="section"><h2>✈️ Travel</h2><div class="grid">${[["✈️ Flight","$99"],["🚌 Bus","$9"],["🚇 Metro","$2"],["🧳 Luggage","0-50kg"]].map(t=>`<div class="card"><div class="cimg"><span class="cname">${t[0]}</span></div><div class="cbody"><b>${t[0]}</b><div class="muted">${t[1]} FLIGHT50</div></div></div>`).join('')}</div><div class="card" style="padding:14px"><input placeholder="From"><input placeholder="To"><button class="btn btn-primary" style="width:100%" onclick="alert('Ticket booked')">Book Ticket</button></div></div>`;
   } else if(tab=='money'){
-    c.innerHTML=`<div class="section"><h2>💱 Currency Exchange - 195 Countries</h2><div class="card" style="padding:14px"><input id="amt" value="100" type="number"><select id="fromC"><option>USD</option><option>INR</option><option>EUR</option></select><select id="toC"><option>INR</option><option>USD</option><option>EUR</option></select><button class="btn btn-primary" style="width:100%" onclick="alert('Converted! Rate 1 USD = 83.2 INR - Coupon FX10 applied')">Convert - Coupon FX10</button></div>
-    <table><tr><th>Country</th><th>Currency</th><th>Rate to USD</th><th>Coupon</th></tr>${COUNTRIES.slice(0,30).map(x=>`<tr><td>${x.name}</td><td>${x.currency}</td><td>${x.rate}</td><td>${x.coupon}</td></tr>`).join('')}</table>
-    <h2>🏦 Bank Access - All World Banks</h2><div class="wrow">${["Chase USA","HSBC UK","SBI India","Deutsche Germany","Barclays UK","Citibank USA","ICICI India","BNP France"].map(b=>`<div class="wbox"><b>${b}</b><div>Credit • Debit • Apple Pay • UPI • Forex Card • Bank Transfer</div><span class="coupon">BANK101</span></div>`).join('')}</div>
-    <h2>💳 Payments</h2><div class="card" style="padding:14px"><input placeholder="Card Number"><input placeholder="Name on Card"><input placeholder="Expiry / CVV"><button class="btn btn-primary" style="width:100%" onclick="alert('Card added securely - 256-bit SSL')">Add Card Securely</button></div></div>`;
+    c.innerHTML=`<div class="section"><h2>💱 Currency Exchange</h2><table><tr><th>Country</th><th>Currency</th><th>Rate</th></tr>${COUNTRIES.slice(0,20).map(x=>`<tr><td>${x.name}</td><td>${x.currency}</td><td>${x.rate}</td></tr>`).join('')}</table></div>`;
+  } else if(tab=='shop'){
+    c.innerHTML=`<div class="section"><h2>🛒 Shopping</h2><div class="grid">${[["👕 T-Shirt","$19"],["📱 Recharge","$10"]].map(p=>`<div class="card"><div class="cimg"><span class="cname">${p[0]}</span></div><div class="cbody"><b>${p[0]}</b><div>${p[1]} SHOP20</div></div></div>`).join('')}</div><div class="card" style="padding:14px"><input placeholder="Mobile Number"><button class="btn btn-primary" style="width:100%" onclick="alert('Recharge done RECHARGE10')">Recharge</button></div></div>`;
+  } else if(tab=='maps'){
+    c.innerHTML=`<div class="section"><h2>🗺️ Maps</h2><div class="wrow"><div class="wbox"><a href="https://maps.google.com" target="_blank"><b>📍 Google Maps</b></a></div><div class="wbox"><a href="https://maps.apple.com" target="_blank"><b>🍎 Apple Maps</b></a></div><div class="wbox"><a href="https://waze.com" target="_blank"><b>🚗 Waze</b></a></div></div></div>`;
+  } else if(tab=='health'){
+    c.innerHTML=`<div class="section"><h2>🏥 Hospitals</h2><div class="grid">${["Apollo","AIIMS","Mayo Clinic"].map(h=>`<div class="card"><div class="cimg"><span class="cname">${h}</span></div><div class="cbody"><b>${h}</b></div></div>`).join('')}</div></div>`;
+  } else if(tab=='login'){
+    c.innerHTML=`<div class="section"><h2>👤 Login</h2><div class="card" style="padding:14px"><input placeholder="Email"><input type="password" placeholder="Password"><button class="btn btn-primary" style="width:100%" onclick="alert('Logged in')">Login</button><p class="small">OTP: 123456</p><input placeholder="OTP"><button class="btn" style="width:100%" onclick="alert('OTP Verified')">Verify</button></div></div>`;
   }
   clockTick();
 }
-function setCont(c){ continent=c; render() }
-function card(x){
-  let em = x.continent=="Asia"?"🌏":x.continent=="Europe"?"🏰":x.continent=="Africa"?"🦁":x.continent=="Oceania"?"🏖️":"🗽";
-  return `<div class="card" onclick="openCountry(${x.id})"><div class="cimg"><div class="badge-t"><span class="b">${x.code}</span><span class="b">${x.continent}</span></div><span class="flag">${em} ${x.code2.toUpperCase()}</span><span class="cname">${x.name}</span><div class="badge-b"><span class="b livetime" data-tz="${x.timezone}">${fmtTime(x.timezone)}</span><span class="b">${x.temp}°C ${x.condition=="Sunny"?"☀️":x.condition=="Rainy"?"🌧️":"☁️"}</span></div></div><div class="cbody"><b>${x.name} - ${x.capital}</b><div class="muted">Best: ${x.best} • ${x.temp}°C • ${x.climate} • ${x.currency}</div><div class="muted">${x.desc}</div><span class="coupon">${x.coupon}</span></div></div>`;
+function clockTick(){
+  let zones=[["New York","America/New_York"],["London","Europe/London"],["Dubai","Asia/Dubai"],["India","Asia/Kolkata"],["Tokyo","Asia/Tokyo"]];
+  let cb=document.getElementById('clockBar'); if(cb) cb.innerHTML=zones.map(z=>`<div class="wbox"><div>⏰ ${z[0]}</div><b>${fmtTime(z[1])}</b><div>${fmtDate(z[1])}</div></div>`).join('');
+  let wb=document.getElementById('weatherBar'); if(wb) wb.innerHTML=zones.map(z=>`<div class="wbox"><div>🌤️ ${z[0]}</div><b>${20+Math.floor(Math.random()*10)}°C ☀️</b></div>`).join('');
+  document.querySelectorAll('.livetime').forEach(el=>{el.textContent=fmtTime(el.dataset.tz)});
 }
-</script>
-<script>
-// ===== PART 4 - SHOP MAPS HEALTH LOGIN MODAL =====
+setInterval(clockTick,1000);
 function openCountry(id){
-  let x=COUNTRIES.find(c=>c.id==id); if(!x) return;
-  let html=`<button class="close" onclick="closeM()">✕</button>
-  <div style="font-size:40px">🌍 ${x.code}</div><h2 style="font-size:26px;margin:6px 0">${x.name} - ${x.capital}</h2>
-  <div class="wrow"><div class="wbox"><div>⏰ LIVE TIME</div><b style="font-size:20px" class="livetime" data-tz="${x.timezone}">${fmtTime(x.timezone)}</b><div>${fmtDate(x.timezone)} • ${x.timezone}</div><div>DST: Auto • Diff from IST: Calculated</div></div>
-  <div class="wbox"><div>🌤️ LIVE WEATHER</div><b style="font-size:20px">${x.temp}°C ${x.condition} ${x.condition=="Sunny"?"☀️":x.condition=="Rainy"?"🌧️":"☁️"}</b><div>Feels Like ${x.temp+2}°C • Humidity ${x.humidity}% • Wind ${x.wind} km/h • Pressure 1012 • Visibility 10km • UV 5 • Rainfall 2mm • Sunrise 06:00 • Sunset 18:30</div></div></div>
-  <h2>📖 About ${x.name}</h2><p class="small" style="white-space:normal;font-size:14px">${x.desc}<br><br><b>Culture:</b> ${x.culture}<br><br><b>Tradition:</b> ${x.tradition}<br><br><b>Clothes:</b> ${x.clothes}</p>
-  <h2>🏙️ Cities</h2><div class="wrow">${x.cities.map(c=>`<div class="wbox"><b>${c}</b><div>${x.name}</div></div>`).join('')}</div>
-  <h2>🌊 Rivers • 🏖️ Beaches • 🏞️ Lakes • 🏛️ Historic • 🛕 Temples</h2>
-  <div class="wrow"><div class="wbox"><b>Rivers</b><div>${x.rivers.join(', ')}</div></div><div class="wbox"><b>Beaches</b><div>${x.beaches.join(', ')}</div></div><div class="wbox"><b>Lakes</b><div>${x.lakes.join(', ')}</div></div><div class="wbox"><b>Historic</b><div>${x.historic.join(', ')}</div></div><div class="wbox"><b>Temples</b><div>${x.temples.join(', ')}</div></div></div>
-  <h2>🍔 Food</h2><div class="wrow">${x.food.map(f=>`<div class="wbox"><b>${f}</b><div>Coupon FOOD25</div></div>`).join('')}</div>
-  <h2>💱 Currency & Info</h2><table><tr><td>Currency</td><td>${x.currency}</td></tr><tr><td>Rate to USD</td><td>${x.rate}</td></tr><tr><td>Best Time</td><td>${x.best}</td></tr><tr><td>Climate</td><td>${x.climate}</td></tr><tr><td>Coupon</td><td>${x.coupon}</td></tr><tr><td>Lat / Lng</td><td>${x.lat}, ${x.lng}</td></tr></table>
-  <h2>🌤️ 3-Day Forecast</h2><table><tr><th>Day</th><th>Temp</th><th>Condition</th><th>Humidity</th></tr><tr><td>Today</td><td>${x.temp}°C</td><td>${x.condition}</td><td>${x.humidity}%</td></tr><tr><td>Tomorrow</td><td>${x.temp+1}°C</td><td>Sunny ☀️</td><td>${x.humidity-5}%</td></tr><tr><td>Day After</td><td>${x.temp-1}°C</td><td>Cloudy ☁️</td><td>${x.humidity+3}%</td></tr></table>
-  <h2>🗺️ Maps</h2><div class="wrow"><div class="wbox"><a href="https://maps.google.com/?q=${x.lat},${x.lng}" target="_blank">📍 Google Maps - ${x.capital}</a></div><div class="wbox"><a href="https://maps.apple.com/?q=${x.lat},${x.lng}" target="_blank">🍎 Apple Maps</a></div><div class="wbox"><a href="https://waze.com/ul?ll=${x.lat},${x.lng}" target="_blank">🚗 Waze</a></div></div>
-  <h2>🏨 Hotels • ✈️ Flights • 🛒 Shop</h2><button class="btn btn-primary" onclick="alert('Hotel booked in ${x.name}! Coupon ${x.coupon}')">Book Hotel in ${x.name}</button> <button class="btn" onclick="alert('Flight booked to ${x.name}! Coupon FLIGHT50')">Book Flight</button> <button class="btn" onclick="alert('Added to cart - ${x.name} souvenir')">Add to Cart</button>
-  <br><br><div class="ad">📢 AD - Visit ${x.name} - 50% OFF Flights + Hotels - Coupon ${x.coupon}</div>`;
+  let x=COUNTRIES.find(c=>c.id==id);
+  let html=`<button class="close" onclick="closeM()">✕</button><h2>${x.name} - ${x.capital}</h2><div class="wrow"><div class="wbox"><b>${fmtTime(x.timezone)}</b><div>${x.timezone}</div></div><div class="wbox"><b>${x.temp}°C ☀️</b><div>Humidity ${x.humidity}%</div></div></div><p class="small">${x.desc}<br><br>${x.culture}</p><h2>🗺️ Maps</h2><div class="wrow"><div class="wbox"><a href="https://maps.google.com/?q=${x.capital}" target="_blank">Google Maps</a></div><div class="wbox"><a href="https://maps.apple.com/?q=${x.capital}" target="_blank">Apple Maps</a></div><div class="wbox"><a href="https://waze.com/ul?q=${x.capital}" target="_blank">Waze</a></div></div><br><button class="btn btn-primary" onclick="alert('Booked! ${x.coupon}')">Book Hotel ${x.coupon}</button>`;
   document.getElementById('sheet').innerHTML=html;
   document.getElementById('modal').classList.add('open');
 }
-function closeM(){ document.getElementById('modal').classList.remove('open') }
-
-// Extend render for remaining tabs - override
-let _origRender = render;
-render = function(){
-  document.getElementById('tabs').innerHTML=tabsHTML();
-  document.getElementById('bottom').innerHTML=bottomHTML();
-  let c=document.getElementById('content');
-  let q=(document.getElementById('q').value||'').toLowerCase();
-  if(['home','countries','explore','food','travel','money'].includes(tab)){ _origRender(); return; }
-  if(tab=='shop'){
-    c.innerHTML=`<div class="section"><h2>🛒 Shopping - Amazon Like - Clothes Food Groceries Health Beauty Adult</h2><div class="grid">${[
-      ["👕 T-Shirt","Clothes","$19.99"],["👗 Dress","Clothes","$29.99"],["📱 Mobile Recharge","Recharge","$10"],["🛒 Grocery Kit","Groceries","$39.99"],["💊 Vitamin C","Health","$12.99"],["💄 Lipstick","Beauty","$9.99"],["🧴 Face Wash","Beauty","$7.99"],["🍫 Chocolate Box","Food","$14.99"]
-    ].map(p=>`<div class="card"><div class="cimg"><span class="cname">${p[0]}</span></div><div class="cbody"><b>${p[0]}</b><div class="muted">${p[1]} • Rating 4.6 ★</div><div class="muted">Price ${p[2]}</div><span class="coupon">SHOP20</span> <button class="btn btn-primary" onclick="alert('Added to cart! Coupon SHOP20')">Add to Cart</button></div></div>`).join('')}</div>
-    <h2>📱 Mobile Recharge - All World</h2><div class="card" style="padding:14px"><input placeholder="Country - India / USA / UAE"><input placeholder="Operator - Jio Airtel Vodafone AT&T T-Mobile"><input placeholder="Mobile Number"><input placeholder="Amount - $5 to $100"><button class="btn btn-primary" style="width:100%" onclick="alert('Recharge done! Coupon RECHARGE10')">Recharge Now - Coupon RECHARGE10</button></div></div>`;
-  } else if(tab=='maps'){
-    c.innerHTML=`<div class="section"><h2>🗺️ Maps - Google Apple Waze</h2><div class="wrow"><div class="wbox"><a href="https://maps.google.com" target="_blank"><b>📍 Google Maps</b></a><div>All Countries</div></div><div class="wbox"><a href="https://maps.apple.com" target="_blank"><b>🍎 Apple Maps</b></a><div>iPhone</div></div><div class="wbox"><a href="https://waze.com" target="_blank"><b>🚗 Waze</b></a><div>Traffic + Route</div></div></div>
-    <h2>🛫 Airports • 🚌 Bus • 🚇 Metro • 🚆 Train • 🚢 Ship • 🚊 Tram • 🚕 Cabs</h2><div class="wrow">${["Hyderabad Airport","Dubai Airport","London Heathrow","New York JFK","Singapore Changi","Mumbai Metro","Delhi Metro","London Underground","Paris Metro","Tokyo Metro"].map(a=>`<div class="wbox"><b>${a}</b><div>⏰ Live • 🌤️ 28°C • 🗺️ Map Link</div></div>`).join('')}</div></div>`;
-  } else if(tab=='health'){
-    c.innerHTML=`<div class="section"><h2>🏥 Hospitals Nearby - Tourist Places</h2><div class="grid">${["Apollo Hospitals","AIIMS Delhi","Mayo Clinic USA","NHS London","Dubai Hospital","Singapore General"].map(h=>`<div class="card"><div class="cimg"><span class="flag">🏥</span><span class="cname">${h}</span></div><div class="cbody"><b>${h}</b><div class="muted">24 Hours • Emergency • 2.5 km • Rating 4.8 ★</div><span class="coupon">HEALTH20</span> <button class="btn btn-primary" onclick="alert('Hospital directions opened')">Directions</button></div></div>`).join('')}</div>
-    <h2>⛽ Fuel & Gas • 🔋 EV Charging</h2><div class="wrow">${["Petrol Pump - 1km","CNG Station - 2km","LPG Gas - 1.5km","EV Charging - 0.8km • Fast Charge","Diesel - 1.2km"].map(f=>`<div class="wbox"><b>${f}</b><div>Open Now • 🗺️ Map</div></div>`).join('')}</div></div>`;
-  } else if(tab=='login'){
-    c.innerHTML=`<div class="section"><h2>👤 Login / Signup - Secure</h2><div class="card" style="padding:14px"><h3>Login</h3><input placeholder="Email - test@gmail.com"><input type="password" placeholder="Password"><button class="btn btn-primary" style="width:100%" onclick="alert('Logged in! Welcome to Tripverse 195')">Login</button><p class="small" style="margin-top:8px">Email OTP: 123456 (Demo) • Mobile OTP: Send OTP</p><input placeholder="Enter OTP - 123456"><button class="btn" style="width:100%" onclick="alert('OTP Verified! 123456 Correct')">Verify OTP</button><h3 style="margin-top:14px">Signup</h3><input placeholder="Full Name"><input placeholder="Email"><input placeholder="Mobile Number +91"><input type="password" placeholder="Create Password"><label style="font-size:13px"><input type="checkbox" style="width:auto"> I agree Terms & Privacy</label><button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="alert('Signup Success! Verification email sent!')">Signup - Verify Email & Mobile</button><p class="small">🔒 256-bit SSL Secure • Data stored safely • Next time auto login</p></div></div>`;
-  }
-  clockTick();
-}
-// init
-render(); clockTick();
-    <!-- ===== PART 5 - BONUS - COUPONS + ADS + SITEMAP + EXTRA ===== -->
-<div id="bonus" style="display:none"></div>
-// PART 5 - All Coupons Mega Page + Extra Features
-const ALL_COUPONS = [
-  ["✈️ FLIGHT50","Flight Tickets - 50% OFF","All Flights Worldwide"],
-  ["🚌 BUS20","Bus Tickets - 20% OFF","All Buses"],
-  ["🚗 CAR15","Car Rental - 15% OFF","All Cars"],
-  ["🚆 TRAIN15","Train Tickets - 15% OFF","All Trains"],
-  ["🚇 METRO10","Metro - 10% OFF","All Metros"],
-  ["🧳 LUGGAGE5","Luggage - 5% OFF","0-50kg"],
-  ["🍔 FOOD25","Food - 25% OFF","McD KFC Domino Pizza Hut"],
-  ["🥤 DRINK10","Drinks - 10% OFF","Coke Pepsi 7Up RedBull Fanta"],
-  ["🏨 HOTEL40","Hotels - 40% OFF","All Hotels 195 Countries"],
-  ["💱 FX10","Currency Exchange - 10% OFF","195 Currencies"],
-  ["🏦 BANK101","Bank Transfer - Cashback","All Banks"],
-  ["🛒 SHOP20","Shopping - 20% OFF","Clothes Food Beauty Health"],
-  ["📱 RECHARGE10","Mobile Recharge - 10% OFF","All Countries Jio Airtel AT&T"],
-  ["🏥 HEALTH20","Health - 20% OFF","Hospitals + Pharmacy"],
-  ["🍰 SWEET15","Sweets - 15% OFF","Cakes Desserts Milkshakes"],
-  ["⛽ FUEL5","Fuel - 5% OFF","Petrol Diesel EV Charging"]
-];
-function showCoupons(){
-  let h = `<button class="close" onclick="closeM()">✕</button><h2>🎟️ ALL COUPONS - Mega Discounts</h2><p class="small">Copy coupon code & use in booking - All 195 countries valid!</p><div class="wrow">${ALL_COUPONS.map(c=>`<div class="wbox"><b style="font-size:15px">${c[0]}</b><div style="margin:6px 0">${c[1]}</div><div class="small">${c[2]}</div><button class="btn btn-primary" style="margin-top:8px;width:100%" onclick="alert('Coupon Copied! ${c[0].split(' ')[1]} - Paste in checkout')">Copy Coupon</button></div>`).join('')}</div><div class="ad" style="margin-top:14px">📢 ADVERTISEMENT - Google AdSense ca-pub-XXXX - Sponsored Deals - 70% OFF Travel Packages - Book Now!</div>`;
-  document.getElementById('sheet').innerHTML=h;
-  document.getElementById('modal').classList.add('open');
-}
-function showSitemap(){
-  let h = `<button class="close" onclick="closeM()">✕</button><h2>🗺️ SITEMAP - Full Site Map</h2><div style="line-height:2;font-size:14px">
-  🏠 <b>Home</b> - Trending, Stats, World Clock, Weather<br>
-  🌍 <b>Countries (195)</b> - Afghanistan to Zimbabwe - All Details<br>
-  🛕 <b>Explore</b> - Temples 24 + Stadiums 62 + World Clock 24 Zones<br>
-  🍔 <b>Food & Stay</b> - McD KFC Domino Pizza Hut Cafe Desserts Drinks Hotels<br>
-  ✈️ <b>Travel</b> - Flight Bus Car Cabs Boats Ships Trains Metro Trams Luggage<br>
-  💱 <b>Money & Bank</b> - 195 Currency Exchange + Banks + Cards + UPI + Forex<br>
-  🛒 <b>Shop & Recharge</b> - Clothes Food Groceries Health Beauty Adult + Mobile Recharge<br>
-  🗺️ <b>Maps & Transport</b> - Google Apple Waze + Airports Bus Metro Train Ports<br>
-  🏥 <b>Health & Fuel</b> - Hospitals + Fuel Gas EV Charging<br>
-  👤 <b>Login</b> - Email OTP 123456 + Mobile OTP + Secure<br>
-  📄 <b>Pages</b> - Privacy • About • Terms • Contact • Ads • Promotions<br>
-  ⏰ <b>World Clock</b> - Live Time All Countries<br>
-  🌤️ <b>Live Weather</b> - Exact Report + 3-Day Forecast<br>
-  </div><button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="closeM()">Back to Home</button>`;
-  document.getElementById('sheet').innerHTML=h;
-  document.getElementById('modal').classList.add('open');
-}
-// Add floating buttons for Part 5 - auto add after load
-setTimeout(()=>{
-  let f=document.createElement('div');
-  f.style.cssText='position:fixed;bottom:82px;right:12px;z-index:95;display:flex;flex-direction:column;gap:8px';
-  f.innerHTML=`<button onclick="showCoupons()" style="background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;border:0;padding:12px 14px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">🎟️ All Coupons</button><button onclick="showSitemap()" style="background:#111;color:#fff;border:0;padding:12px 14px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)">🗺️ Sitemap</button>`;
-  document.body.appendChild(f);
-  // Add AdSense middle banner after content
-  let ad=document.createElement('div');
-  ad.className='ad'; ad.innerHTML='📢 ADVERTISEMENT - PART 5 BONUS - Google AdSense ca-pub-XXXX - Your Promotion Here - Tripverse 195 Premium Ads - Contact: ads@tripverse195.com';
-  document.getElementById('content').appendChild(ad);
-},500);
-console.log('Tripverse 195 - PART 5 LOADED - All 5 Parts Complete - 31 Points DONE');
+function closeM(){document.getElementById('modal').classList.remove('open')}
+// Coupons bonus
+const ALL_COUPONS=[["FLIGHT50","Flight 50% OFF"],["HOTEL40","Hotel 40% OFF"],["FOOD25","Food 25% OFF"],["SHOP20","Shop 20% OFF"]];
+function showCoupons(){let h=`<button class="close" onclick="closeM()">✕</button><h2>🎟️ All Coupons</h2><div class="wrow">${ALL_COUPONS.map(c=>`<div class="wbox"><b>${c[0]}</b><div>${c[1]}</div></div>`).join('')}</div>`;document.getElementById('sheet').innerHTML=h;document.getElementById('modal').classList.add('open');}
+function showSitemap(){let h=`<button class="close" onclick="closeM()">✕</button><h2>🗺️ Sitemap</h2><div>Home • Countries 195 • Explore • Food • Travel • Money • Shop • Maps • Health • Login • World Clock • Weather</div>`;document.getElementById('sheet').innerHTML=h;document.getElementById('modal').classList.add('open');}
+setTimeout(()=>{let f=document.createElement('div');f.style.cssText='position:fixed;bottom:82px;right:12px;z-index:95;display:flex;flex-direction:column;gap:8px';f.innerHTML=`<button onclick="showCoupons()" style="background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;border:0;padding:12px 14px;border-radius:999px;font-weight:800;cursor:pointer">🎟️ All Coupons</button><button onclick="showSitemap()" style="background:#111;color:#fff;border:0;padding:12px 14px;border-radius:999px;font-weight:800;cursor:pointer">🗺️ Sitemap</button>`;document.body.appendChild(f);},500);
+render();clockTick();
 </script>
 </body>
 </html>
