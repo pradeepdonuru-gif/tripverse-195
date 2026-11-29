@@ -140,8 +140,431 @@
       </div>
 
       <div>
-const ALL_195_COUNTRIES = [
-{ code: "IN", name: "India", capital: "New Delhi", region: "Asia", currency: "INR (₹)", tz: "Asia/Kolkata", lat: 28.6139, lon: 77.2090, img: "unsplash.com", rivers: "Ganges, Yamuna, Godavari, Krishna, Dal Lake", beaches: "Goa, Varkala, Radhanagar (Andaman)", historic: "Taj Mahal, Red Fort, Hampi, Qutub Minar", temples: "Tirupati Balaji, Kashi Vishwanath, Meenakshi Temple, Golden Temple", stadiums: "Narendra Modi Stadium, Wankhede, Chinnaswamy", clothes: "Saree, Kurta Pajama, Lehenga, Dhoti", food: "Biryani, Masala Dosa, Butter Chicken, Pani Puri", apps: "Uber, Ola, Rapido, IRCTC, Zomato, Swiggy, UPI" },
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg mb-3">📸 Featured Landmarks, Temples, Beaches & Stadiums</h3>
+        <div id="landmarkGallery" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FLIGHTS, HOTELS, BUS, TRAIN, METRO, CAR, CAB, SHIP & EXTRA LUGGAGE -->
+    <section id="tab-travel" class="tab-section hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border space-y-4">
+        <h2 class="text-xl font-bold">✈️ Multi-Mode Travel, Hotels & Extra Luggage Booking</h2>
+        <p class="text-xs text-slate-600">Book Flights, Hotels, Buses, Rental Cars, Cabs, Boats, Cruise Ships, Trains & City Metros with extra luggage add-ons and instant coupons.</p>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setTravelMode('Flight')" class="travel-mode-btn bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">✈️ Flights</button>
+          <button onclick="setTravelMode('Hotel')" class="travel-mode-btn bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold">🏨 Hotels</button>
+          <button onclick="setTravelMode('Train')" class="travel-mode-btn bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold">🚆 Trains</button>
+          <button onclick="setTravelMode('Metro')" class="travel-mode-btn bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold">🚇 Metro Pass</button>
+          <button onclick="setTravelMode('Bus')" class="travel-mode-btn bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold">🚌 Intercity Bus</button>
+          <button onclick="setTravelMode('Car / Cab')" class="travel-mode-btn bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold">🚖 Car & Cab</button>
+          <button onclick="setTravelMode('Boat / Ship')" class="travel-mode-btn bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-semibold">🚢 Boats & Ships</button>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-3 pt-2">
+          <div>
+            <label class="text-[11px] font-semibold text-slate-500">Selected Mode</label>
+            <input id="selectedTravelMode" type="text" value="Flight" readonly class="w-full border rounded-lg px-3 py-2 text-xs bg-slate-50 font-bold" />
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-500">Origin City / Airport</label>
+            <input id="travelFrom" type="text" placeholder="e.g., Hyderabad (HYD)" value="Hyderabad (HYD)" class="w-full border rounded-lg px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-500">Destination</label>
+            <input id="travelTo" type="text" placeholder="Destination City" class="w-full border rounded-lg px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-500">🧳 Extra Luggage Bags</label>
+            <select id="luggageSelect" class="w-full border rounded-lg px-3 py-2 text-xs">
+              <option value="0">Cabin Only (0 Extra Bags - $0)</option>
+              <option value="25">1 Checked Bag 23kg (+$25)</option>
+              <option value="45">2 Checked Bags 46kg (+$45)</option>
+              <option value="70">3 Oversized Bags (+$70)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-500">Coupon Code</label>
+            <input id="travelCoupon" type="text" value="FLY25" placeholder="FLY25 / GLOBE20" class="w-full border rounded-lg px-3 py-2 text-xs uppercase font-bold text-emerald-700" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div class="text-xs text-slate-600">
+            <strong>Supported Local Travel Apps in <span class="currentCountryLabel">India</span>:</strong>
+            <span id="travelAppsHighlight" class="text-blue-700 font-semibold">Uber, Ola, IRCTC, MakeMyTrip, RedBus</span>
+          </div>
+          <button onclick="bookTravelNow()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-lg text-xs font-bold shadow">
+            Search & Book with Instant Discount →
+          </button>
+        </div>
+
+        <div id="travelResultsBox" class="grid md:grid-cols-3 gap-4 pt-3"></div>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <h3 class="font-bold text-sm mb-3">🚉 Nearby Transport Hubs & Terminals</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs">
+          <button onclick="searchNearbyGoogle('International Airport')" class="p-3 border rounded-lg hover:bg-blue-50 text-center font-semibold">✈️ Airports</button>
+          <button onclick="searchNearbyGoogle('Railway Train Station')" class="p-3 border rounded-lg hover:bg-blue-50 text-center font-semibold">🚆 Train Stations</button>
+          <button onclick="searchNearbyGoogle('Metro Subway Station')" class="p-3 border rounded-lg hover:bg-blue-50 text-center font-semibold">🚇 Metro Stations</button>
+          <button onclick="searchNearbyGoogle('Central Bus Station')" class="p-3 border rounded-lg hover:bg-blue-50 text-center font-semibold">🚌 Bus Stations</button>
+          <button onclick="searchNearbyGoogle('Taxi Cab Stand')" class="p-3 border rounded-lg hover:bg-blue-50 text-center font-semibold">🚖 Cab Stands</button>
+          <button onclick="searchNearbyGoogle('Ferry Ship Port Terminal')" class="p-3 border rounded-lg hover:bg-blue-50 text-center font-semibold">🚢 Ship Ports</button>
+          <button onclick="searchNearbyGoogle('Tram Stop')" class="p-3 border rounded-lg hover:bg-blue-50 text-center font-semibold">🚋 Tram Stops</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NEARBY FOOD, FAST FOOD, PUBS, WINES, HOSPITALS, EV CHARGERS, TEMPLES & STADIUMS -->
+    <section id="tab-nearby" class="tab-section hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">🍔 Nearby Food, Drinks, Pubs, Hotels, Hospitals, EV & Temples</h2>
+            <p class="text-xs text-slate-500">Click any category below to find exact nearby locations in <span class="currentCountryLabel font-bold">India</span> with live ratings & map directions.</p>
+          </div>
+          <input id="customPlaceSearch" type="text" placeholder="Search custom place (e.g., ThumsUp, Wine Shop)..." class="border rounded-lg px-3 py-2 text-xs w-64" onkeyup="if(event.key==='Enter') searchNearbyGoogle(this.value)" />
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase text-slate-400 mb-2">🍕 Fast Food Chains & Restaurants Nearby</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-xs">
+            <button onclick="searchNearbyGoogle('McDonalds')" class="p-2.5 bg-red-50 border border-red-200 rounded-lg font-bold text-red-700 hover:bg-red-100">🍔 McDonald’s</button>
+            <button onclick="searchNearbyGoogle('Dominos Pizza')" class="p-2.5 bg-blue-50 border border-blue-200 rounded-lg font-bold text-blue-700 hover:bg-blue-100">🍕 Domino’s</button>
+            <button onclick="searchNearbyGoogle('Pizza Hut')" class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg font-bold text-amber-700 hover:bg-amber-100">🍕 Pizza Hut</button>
+            <button onclick="searchNearbyGoogle('KFC')" class="p-2.5 bg-rose-50 border border-rose-200 rounded-lg font-bold text-rose-700 hover:bg-rose-100">🍗 KFC</button>
+            <button onclick="searchNearbyGoogle('Best Local Restaurants')" class="p-2.5 bg-slate-100 rounded-lg font-semibold hover:bg-slate-200">🍽️ Best Restaurants</button>
+            <button onclick="searchNearbyGoogle('Luxury Hotels & Resorts')" class="p-2.5 bg-slate-100 rounded-lg font-semibold hover:bg-slate-200">🏨 Hotels</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase text-slate-400 mb-2">🍰 Cafes, Desserts, Cakes, Sweets, Milkshakes & Drinks</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-xs">
+            <button onclick="searchNearbyGoogle('Cafes & Coffee Shops')" class="p-2.5 bg-amber-50 border rounded-lg font-semibold">☕ Cafes</button>
+            <button onclick="searchNearbyGoogle('Cakes Desserts & Sweet Shops')" class="p-2.5 bg-pink-50 border rounded-lg font-semibold">🎂 Cakes & Sweets</button>
+            <button onclick="searchNearbyGoogle('Milkshakes & Juice Bar')" class="p-2.5 bg-purple-50 border rounded-lg font-semibold">🥤 Milkshakes</button>
+            <button onclick="searchNearbyGoogle('Supermarket Coke Pepsi ThumsUp 7Up Fanta Red Bull')" class="p-2.5 bg-cyan-50 border rounded-lg font-semibold">🥫 Coke, ThumsUp, Pepsi, 7Up, Red Bull, Fanta</button>
+            <button onclick="searchNearbyGoogle('Pubs Bars & Lounges')" class="p-2.5 bg-indigo-50 border rounded-lg font-semibold">🍻 Pubs & Bars</button>
+            <button onclick="searchNearbyGoogle('Wine Shop & Liquor Store')" class="p-2.5 bg-purple-100 border rounded-lg font-semibold">🍷 Wine & Beer Shops</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase text-slate-400 mb-2">🏥 Essential Services: Hospitals, EV Chargers, Fuel, Grocery, Temples & Stadiums</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
+            <button onclick="searchNearbyGoogle('24 Hour Emergency Hospital')" class="p-2.5 bg-red-600 text-white rounded-lg font-bold">🏥 Hospitals</button>
+            <button onclick="searchNearbyGoogle('EV Electric Vehicle Charging Station')" class="p-2.5 bg-emerald-600 text-white rounded-lg font-bold">⚡ EV Charging</button>
+            <button onclick="searchNearbyGoogle('Petrol Gas Fuel Station')" class="p-2.5 bg-orange-600 text-white rounded-lg font-bold">⛽ Fuel & Gas</button>
+            <button onclick="searchNearbyGoogle('Grocery Store Supermarket')" class="p-2.5 bg-teal-600 text-white rounded-lg font-bold">🛒 Grocery Stores</button>
+            <button onclick="searchNearbyGoogle('Famous Temples & Religious Sites')" class="p-2.5 bg-amber-600 text-white rounded-lg font-bold">🛕 Temples</button>
+            <button onclick="searchNearbyGoogle('Sports Stadium Arena')" class="p-2.5 bg-blue-700 text-white rounded-lg font-bold">🏟️ Stadiums</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fintech" class="tab-section hidden space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border space-y-4">
+          <h2 class="text-lg font-bold">💱 Live Global Currency Exchange & Bank Transfers</h2>
+          <p class="text-xs text-slate-500">Real-time exchange rates across all 195 currencies with zero-fee partner bank affiliate transfers & promo coupons.</p>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[11px] font-semibold">Amount</label>
+              <input id="fxAmount" type="number" value="1000" oninput="convertCurrency()" class="w-full border rounded-lg px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold">From Currency</label>
+              <select id="fxFrom" onchange="convertCurrency()" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="USD">USD ($)</option>
+                <option value="INR" selected>INR (₹)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="AED">AED (د.إ)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold">To Currency</label>
+              <select id="fxTo" onchange="convertCurrency()" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="USD" selected>USD ($)</option>
+                <option value="INR">INR (₹)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="AED">AED (د.إ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 p-3 rounded-xl border border-blue-200">
+            <p class="text-xs text-blue-700 font-semibold">Live Converted Payout (Includes Coupon <code class="bg-white px-1 rounded">FXFREE</code>):</p>
+            <p id="fxResultText" class="text-2xl font-extrabold text-slate-900 mt-1">1,000 INR = 11.89 USD</p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs font-bold">🏦 Partner Bank & Forex Affiliate Transfers:</p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="openPaymentGateway('Wise International Bank Transfer')" class="p-2.5 border bg-white rounded-lg hover:bg-slate-50 font-semibold text-left">🌐 Wise Bank Transfer (0% Markup)</button>
+              <button onclick="openPaymentGateway('HDFC / ICICI / Chase Global Forex Card')" class="p-2.5 border bg-white rounded-lg hover:bg-slate-50 font-semibold text-left">💳 Multi-Currency Forex Card</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm border space-y-4">
+          <h2 class="text-lg font-bold">💳 Global Bank & Digital Payment Access</h2>
+          <p class="text-xs text-slate-500">Pay anywhere in the world seamlessly using your preferred bank or wallet:</p>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 border rounded-xl bg-slate-50">
+              <p class="font-bold">🏦 All World Banks</p>
+              <p class="text-slate-500 mt-1">SWIFT, SEPA, ACH, Wire & NetBanking across 195 countries.</p>
+            </div>
+            <div class="p-3 border rounded-xl bg-slate-50">
+              <p class="font-bold">💳 Credit & Debit Cards</p>
+              <p class="text-slate-500 mt-1">Visa, Mastercard, Amex, RuPay, Diners & UnionPay.</p>
+            </div>
+            <div class="p-3 border rounded-xl bg-slate-50">
+              <p class="font-bold">📲 UPI & Instant QR</p>
+              <p class="text-slate-500 mt-1">India UPI (GPay, PhonePe, Paytm) & International UPI corridors.</p>
+            </div>
+            <div class="p-3 border rounded-xl bg-slate-50">
+              <p class="font-bold">🍎 Apple Pay & Reward Points</p>
+              <p class="text-slate-500 mt-1">1-Tap Apple Pay, Google Pay, Forex Cards & Airline/Bank Points.</p>
+            </div>
+          </div>
+          <button onclick="openPaymentGateway('Global Wallet Top-Up')" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg text-xs font-bold">
+            Open Universal Payment Checkout →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-recharge" class="tab-section hidden">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border max-w-2xl mx-auto space-y-4">
+        <h2 class="text-xl font-bold">📱 Global Mobile Recharge & International eSIM (195 Countries)</h2>
+        <p class="text-xs text-slate-500">Instant prepaid top-ups, data packs, and tourist eSIMs for every mobile network worldwide.</p>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="font-semibold">Selected Country</label>
+            <input id="rechargeCountryDisplay" type="text" readonly value="India (INR ₹)" class="w-full border rounded-lg px-3 py-2 bg-slate-50 font-bold" />
+          </div>
+          <div>
+            <label class="font-semibold">Mobile Number (with Country Code)</label>
+            <input id="rechargePhone" type="tel" placeholder="+91 98765 43210" class="w-full border rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-semibold">Select Operator / Global eSIM</label>
+            <select id="rechargeOperator" class="w-full border rounded-lg px-3 py-2">
+              <option>Jio / Airtel / Vi / BSNL (Local Carrier)</option>
+              <option>AT&T / T-Mobile / Verizon</option>
+              <option>Vodafone / Orange / EE / Deutsche Telekom</option>
+              <option>Airalo / GlobeVerse Unlimited Tourist eSIM</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectedPlanAmount=10" class="p-3 border rounded-lg hover:border-blue-600 text-center">
+              <p class="font-bold text-sm">$10</p>
+              <p class="text-[11px] text-slate-500">5GB Data + Calls</p>
+            </button>
+            <button type="button" onclick="selectedPlanAmount=25" class="p-3 border-2 border-blue-600 bg-blue-50 rounded-lg text-center">
+              <p class="font-bold text-sm">$25</p>
+              <p class="text-[11px] text-blue-700 font-semibold">Unlimited 5G (15 Days)</p>
+            </button>
+            <button type="button" onclick="selectedPlanAmount=50" class="p-3 border rounded-lg hover:border-blue-600 text-center">
+              <p class="font-bold text-sm">$50</p>
+              <p class="text-[11px] text-slate-500">Global Roaming 30 Days</p>
+            </button>
+          </div>
+          <button onclick="openPaymentGateway('Global Mobile Recharge ($' + selectedPlanAmount + ' - Coupon RECHARGE10 Applied)')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-lg font-bold">
+            Proceed to Instant Recharge (10% OFF Code: RECHARGE10) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-shop" class="tab-section hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold">🛍️ GlobeVerse Shopping Mall (Amazon-Style Delivery)</h2>
+          <p class="text-xs text-slate-500">Shop Clothes, Food, Groceries, Health, Beauty, and Age-Verified Adult Products delivered to your hotel or home.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button onclick="filterShop('ALL')" class="px-3 py-1.5 bg-slate-900 text-white rounded-lg">All</button>
+          <button onclick="filterShop('CLOTHES')" class="px-3 py-1.5 bg-slate-100 rounded-lg">👕 Clothes</button>
+          <button onclick="filterShop('GROCERIES')" class="px-3 py-1.5 bg-slate-100 rounded-lg">🥦 Food & Groceries</button>
+          <button onclick="filterShop('HEALTH')" class="px-3 py-1.5 bg-slate-100 rounded-lg">💊 Health Products</button>
+          <button onclick="filterShop('BEAUTY')" class="px-3 py-1.5 bg-slate-100 rounded-lg">💄 Beauty Products</button>
+          <button onclick="filterShop('ADULT')" class="px-3 py-1.5 bg-rose-100 text-rose-800 font-semibold rounded-lg">🔞 Adult Wellness (18+)</button>
+        </div>
+      </div>
+      <div id="shopGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="tab-coupons" class="tab-section hidden space-y-4">
+      <h2 class="text-xl font-bold">🎟️ Verified Global Coupons & Instant Discounts</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        <div class="bg-white p-4 rounded-xl border-l-4 border-blue-600 shadow-sm space-y-1">
+          <span class="font-bold text-blue-700">FLIGHTS & HOTELS</span>
+          <h3 class="text-base font-extrabold">Code: FLY25 — Flat 25% OFF</h3>
+          <p class="text-slate-500">Valid on all international flights, hotels & extra luggage add-ons.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border-l-4 border-emerald-600 shadow-sm space-y-1">
+          <span class="font-bold text-emerald-700">CURRENCY EXCHANGE & BANKS</span>
+          <h3 class="text-base font-extrabold">Code: FXFREE — $0 Transfer Fee</h3>
+          <p class="text-slate-500">Zero forex markup on bank transfers & multi-currency cards.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border-l-4 border-amber-600 shadow-sm space-y-1">
+          <span class="font-bold text-amber-700">FOOD, DRINKS & GROCERIES</span>
+          <h3 class="text-base font-extrabold">Code: FEAST30 — 30% OFF Dining</h3>
+          <p class="text-slate-500">Valid on partner restaurants, McDonald's, Domino's, Pizza Hut, KFC & groceries.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border-l-4 border-purple-600 shadow-sm space-y-1">
+          <span class="font-bold text-purple-700">SHOPPING, CLOTHES & HEALTH</span>
+          <h3 class="text-base font-extrabold">Code: SHOP20 — 20% OFF Cart</h3>
+          <p class="text-slate-500">Valid on clothes, beauty, health & wellness products.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border-l-4 border-rose-600 shadow-sm space-y-1">
+          <span class="font-bold text-rose-700">MOBILE RECHARGE & eSIM</span>
+          <h3 class="text-base font-extrabold">Code: RECHARGE10 — 10% Cashback</h3>
+          <p class="text-slate-500">Instant discount on mobile top-ups across 195 countries.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border-l-4 border-indigo-600 shadow-sm space-y-1">
+          <span class="font-bold text-indigo-700">BUS, TRAIN, METRO & CABS</span>
+          <h3 class="text-base font-extrabold">Code: RIDE15 — 15% OFF Transit</h3>
+          <p class="text-slate-500">Applies to airport cabs, metro passes, trains, buses & ferries.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300 mt-12 py-10 px-4 text-xs">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+      <div>
+        <h4 class="text-white font-bold text-sm mb-2">🌍 About GlobeVerse 195</h4>
+        <p class="text-slate-400 leading-relaxed">The world's unified travel, fintech, mapping, recharge, and e-commerce super-app covering all 195 UN countries with live weather, world clocks, and instant bookings.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-2">📜 Legal & Compliance</h4>
+        <ul class="space-y-1.5">
+          <li><button onclick="openLegalModal('Privacy Policy')" class="hover:text-white underline">Privacy Policy (GDPR & PCI-DSS Compliant)</button></li>
+          <li><button onclick="openLegalModal('Terms & Conditions')" class="hover:text-white underline">Terms & Conditions</button></li>
+          <li><button onclick="openLegalModal('About Us')" class="hover:text-white underline">About Us & Global Partners</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-2">🗺️ XML / HTML Sitemap</h4>
+        <ul class="space-y-1.5">
+          <li><button onclick="openModal('sitemapModal')" class="hover:text-white underline">View All 195 Countries Sitemap</button></li>
+          <li><button onclick="switchTab('travel')" class="hover:text-white">Flights, Trains, Ships & Hotels Directory</button></li>
+          <li><button onclick="switchTab('nearby')" class="hover:text-white">Global Temples, Stadiums & Hospitals Index</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-2">📞 24/7 Contact Us</h4>
+        <p>Email: support@globeverse195.com</p>
+        <p>Global Helpline: +1-800-195-GLOBE</p>
+        <p class="mt-2 text-slate-400">Encrypted Auth • Verified Payments • AdSense Certified</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="authModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-lg">🔐 Secure Account & Saved Travel Vault</h3>
+        <button onclick="closeModal('authModal')" class="text-slate-400 hover:text-black font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">Verify both Email & Mobile OTP once. Your profile, coupons, and payment preferences are saved securely for instant access next time.</p>
+      <div class="space-y-3 text-xs">
+        <input id="authName" type="text" placeholder="Full Name" class="w-full border rounded-lg px-3 py-2" />
+        <div class="flex gap-2">
+          <input id="authEmail" type="email" placeholder="Email Address" class="flex-1 border rounded-lg px-3 py-2" />
+          <button onclick="sendVerification('Email')" class="bg-slate-800 text-white px-3 rounded-lg font-semibold">Send Code</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="authPhone" type="tel" placeholder="Mobile Number (+91...)" class="flex-1 border rounded-lg px-3 py-2" />
+          <button onclick="sendVerification('Mobile OTP')" class="bg-slate-800 text-white px-3 rounded-lg font-semibold">Send OTP</button>
+        </div>
+        <input id="authOtpInput" type="text" placeholder="Enter 6-Digit Email/Mobile OTP (Use 123456)" class="w-full border rounded-lg px-3 py-2 font-mono" />
+        <button onclick="completeAuth()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg font-bold">
+          Verify & Save Secure Session
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="paymentModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-lg">💳 Universal Global Payment Gateway</h3>
+        <button onclick="closeModal('paymentModal')" class="text-slate-400 hover:text-black font-bold">✕</button>
+      </div>
+      <p id="paymentItemTitle" class="text-xs font-bold text-blue-700 bg-blue-50 p-2 rounded"></p>
+      <div class="space-y-3 text-xs">
+        <label class="font-semibold">Choose Payment Method:</label>
+        <select id="paymentMethodSelect" class="w-full border rounded-lg px-3 py-2 font-semibold">
+          <option>💳 Credit / Debit Card (Visa, Mastercard, Amex, RuPay)</option>
+          <option>📲 UPI Instant Payment (GPay / PhonePe / Paytm / Global UPI)</option>
+          <option>🍎 Apple Pay / Google Pay Wallet</option>
+          <option>🌐 Multi-Currency Forex Card</option>
+          <option>🏦 Direct International Bank Transfer (All World Banks)</option>
+          <option>⭐ Redeem Bank / Airline Reward Points</option>
+        </select>
+        <input type="text" placeholder="Card / UPI ID / Bank Account / Points ID" class="w-full border rounded-lg px-3 py-2" />
+        <button onclick="confirmPayment()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-lg font-bold">
+          🔒 Pay Securely Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-lg">🛒 Your Global Shopping Cart</h3>
+        <button onclick="closeModal('cartModal')" class="text-slate-400 hover:text-black font-bold">✕</button>
+      </div>
+      <div id="cartItemsList" class="space-y-2 text-xs max-h-60 overflow-y-auto"></div>
+      <div class="border-t pt-3 flex justify-between items-center font-bold text-sm">
+        <span>Total (20% Coupon SHOP20 Applied):</span>
+        <span id="cartTotalDisplay">$0.00</span>
+      </div>
+      <button onclick="closeModal('cartModal'); openPaymentGateway('Shopping Mall Order Checkout')" class="w-full bg-amber-600 text-white py-2.5 rounded-lg text-xs font-bold">
+        Checkout with Global Banks / UPI / Cards →
+      </button>
+    </div>
+  </div>
+
+  <div id="sitemapModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-lg">🗺️ Complete 195-Country Sitemap Index</h3>
+        <button onclick="closeModal('sitemapModal')" class="text-slate-400 hover:text-black font-bold">✕</button>
+      </div>
+      <div id="sitemapGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-80 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <div id="legalModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 id="legalModalTitle" class="font-bold text-lg">Policy</h3>
+        <button onclick="closeModal('legalModal')" class="text-slate-400 hover:text-black font-bold">✕</button>
+      </div>
+      <p id="legalModalBody" class="text-xs text-slate-600 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    const ALL_195_COUNTRIES = [
+      { code: "IN", name: "India", capital: "New Delhi", region: "Asia", currency: "INR (₹)", tz: "Asia/Kolkata", lat: 28.6139, lon: 77.2090, img: "https://unsplash.com", rivers: "Ganges, Yamuna, Godavari, Krishna, Dal Lake", beaches: "Goa, Varkala, Radhanagar (Andaman)", historic: "Taj Mahal, Red Fort, Hampi, Qutub Minar", temples: "Tirupati Balaji, Kashi Vishwanath, Meenakshi Temple, Golden Temple", stadiums: "Narendra Modi Stadium, Wankhede, Chinnaswamy", clothes: "Saree, Kurta Pajama, Lehenga, Dhoti", food: "Biryani, Masala Dosa, Butter Chicken, Pani Puri", apps: "Uber, Ola, Rapido, IRCTC, Zomato, Swiggy, UPI" },
 { code: "US", name: "United States", capital: "Washington, D.C.", region: "North America", currency: "USD ($)", tz: "America/New_York", lat: 40.7128, lon: -74.0060, img: "unsplash.com", rivers: "Mississippi, Colorado River, Lake Tahoe, Great Lakes", beaches: "Miami Beach, Waikiki, Santa Monica", historic: "Statue of Liberty, Grand Canyon, Lincoln Memorial", temples: "BAPS Swaminarayan Akshardham NJ, Malibu Hindu Temple", stadiums: "MetLife Stadium, SoFi Stadium, Madison Square Garden", clothes: "Casual Denim, Western Wear, Business Attire", food: "Burgers, BBQ Ribs, New York Pizza, Apple Pie", apps: "Uber, Lyft, Amtrak, DoorDash, Apple Pay" },
 { code: "JP", name: "Japan", capital: "Tokyo", region: "Asia", currency: "JPY (¥)", tz: "Asia/Tokyo", lat: 35.6762, lon: 139.6503, img: "unsplash.com", rivers: "Shinano River, Lake Kawaguchi, Lake Biwa", beaches: "Okinawa Emerald Beach, Shirahama", historic: "Fushimi Inari, Osaka Castle, Hiroshima Peace Memorial", temples: "Senso-ji Temple, Kinkaku-ji, Meiji Jingu", stadiums: "Japan National Stadium, Tokyo Dome", clothes: "Kimono, Yukata, Modern Streetwear", food: "Sushi, Ramen, Tempura, Wagyu Beef, Matcha Sweets", apps: "Suica, Japan Transit Planner, Uber, GO Taxi" },
 { code: "FR", name: "France", capital: "Paris", region: "Europe", currency: "EUR (€)", tz: "Europe/Paris", lat: 48.8566, lon: 2.3522, img: "unsplash.com", rivers: "Seine, Loire, Rhône, Lake Annecy", beaches: "French Riviera (Nice, Cannes), Biarritz", historic: "Eiffel Tower, Louvre Museum, Palace of Versailles", temples: "Notre-Dame Cathedral, Sacré-Cœur, Sri Manicka Vinayakar Temple", stadiums: "Stade de France, Parc des Princes", clothes: "Haute Couture, Chic Parisian Fashion", food: "Croissants, Baguettes, Crêpes, French Wines & Cheese", apps: "SNCF Connect, Bolt, Uber, Citymapper" },
@@ -191,7 +614,7 @@ food: Authentic National Cuisine, Street Food & Regional Sweets of ${name},
 apps: "Uber, Bolt, Local Metro & National Rail Apps"
 });
 });
-let currentCountry = ALL_195_COUNTRIES;
+let currentCountry = ALL_195_COUNTRIES[0];
 let clockInterval = null;
 let selectedPlanAmount = 25;
 function initCountries() {
@@ -212,7 +635,7 @@ sitemapGrid.appendChild(link);
 selectCountryByCode("IN");
 }
 function selectCountryByCode(code) {
-currentCountry = ALL_195_COUNTRIES.find(c => c.code === code) || ALL_195_COUNTRIES;
+currentCountry = ALL_195_COUNTRIES.find(c => c.code === code) || ALL_195_COUNTRIES[0];
 document.getElementById("countrySelect").value = currentCountry.code;
 document.getElementById("bannerCountryName").textContent = ${currentCountry.name} (${currentCountry.code});
 document.getElementById("countryRegionBadge").textContent = currentCountry.region;
@@ -272,10 +695,10 @@ box.innerHTML = <span class="bg-emerald-900/80 px-2.5 py-1 rounded">🌡️ Live
 function renderLandmarks() {
 const gallery = document.getElementById("landmarkGallery");
 const items = [
-{ title: ${currentCountry.historic.split(",")}, tag: "Historic Monument", img: currentCountry.img },
-{ title: ${currentCountry.temples.split(",")}, tag: "Sacred Temple / Landmark", img: "unsplash.com" },
-{ title: ${currentCountry.beaches.split(",")}, tag: "Beaches, Rivers & Lakes", img: "unsplash.com" },
-{ title: ${currentCountry.stadiums.split(",")}, tag: "Sports & Stadium Arena", img: "unsplash.com" }
+{ title: currentCountry.historic.split(",")[0], tag: "Historic Monument", img: currentCountry.img },
+{ title: currentCountry.temples.split(",")[0], tag: "Sacred Temple / Landmark", img: "unsplash.com" },
+{ title: currentCountry.beaches.split(",")[0], tag: "Beaches, Rivers & Lakes", img: "unsplash.com" },
+{ title: currentCountry.stadiums.split(",")[0], tag: "Sports & Stadium Arena", img: "unsplash.com" }
 ];
 gallery.innerHTML = items.map(item => <div class="bg-white rounded-xl overflow-hidden shadow-sm border"> <img src="${item.img}" alt="${item.title}" class="h-36 w-full object-cover" /> <div class="p-3"> <span class="text-[10px] font-bold uppercase text-blue-600">${item.tag}</span> <h4 class="font-bold text-xs mt-0.5">${item.title}</h4> <button onclick="searchNearbyGoogle('${item.title}')" class="mt-2 text-[11px] text-emerald-700 font-semibold hover:underline">📍 Open in Maps →</button> </div> </div>).join("");
 }
@@ -295,7 +718,7 @@ document.getElementById("selectedTravelMode").value = mode;
 document.querySelectorAll(".travel-mode-btn").forEach(btn => {
 btn.classList.remove("bg-blue-600", "text-white");
 btn.classList.add("bg-slate-100");
-if (btn.textContent.includes(mode.split(" "))) {
+if (btn.textContent.includes(mode.split(" ")[0])) {
 btn.classList.add("bg-blue-600", "text-white");
 btn.classList.remove("bg-slate-100");
 }
@@ -313,7 +736,7 @@ const finalTotal = ((baseFare + luggageCost) * (1 - discount)).toFixed(2);
 document.getElementById("travelResultsBox").innerHTML = `
 
 BEST VALUE • ${Math.round(discount*100)}% COUPON APPLIED
-${mode}: from → {to}
+${mode}: ${from} → ${to}
 Includes Extra Luggage Add-on (+$${luggageCost}) • Instant E-Ticket
 $${finalTotal} USD
 Book & Pay Now
@@ -403,11 +826,6 @@ initCountries();
 filterShop("ALL");
 checkSavedSession();
 };
-    window.onload = () => {
-      initCountries();
-      filterShop("ALL");
-      checkSavedSession();
-    };
   </script>
 </body>
 </html>
